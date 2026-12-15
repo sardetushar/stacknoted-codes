@@ -20,6 +20,8 @@ The five main scripts match the snippets in the StackNoted guides. Tests compare
 
 ## Scope of the fixtures
 
+For an implementation of the hybrid example using LangChain retrievers, vector search and rank fusion, see [Hybrid manual search with LangChain](langchain-hybrid/README.md). Its Python dependencies and tests are isolated from the standard-library examples.
+
 - The release action and its receipt share one temporary SQLite file. The example simulates revision binding and retry recovery. It has no external deployment or approval system.
 - The cache counts synthetic tokens and full blocks. It measures no hardware latency. The eviction test clears the toy cache explicitly.
 - Model responses, cost units and timings in the routing lab are scripted.
