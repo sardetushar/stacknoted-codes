@@ -1,0 +1,37 @@
+{
+  "release_checkpoint.py": [
+    "stale summary: hold",
+    "new revision without approval: hold",
+    "first receipt: 1",
+    "retry receipt: 1"
+  ],
+  "prefix_cache.py": [
+    "cold: reused 0, prefill 8",
+    "warm: reused 6, prefill 2",
+    "changed early: reused 2, prefill 6",
+    "different worker: reused 0, prefill 8",
+    "different tenant: reused 0, prefill 8"
+  ],
+  "model_routing.py": [
+    "small: 1/4 correct, cost 4, worst 120 ms",
+    "large: 4/4 correct, cost 20, worst 400 ms",
+    "route: 3/4 correct, cost 13, worst 520 ms",
+    "order status: small -> correct",
+    "unknown code: small + large -> correct",
+    "regional rule: small -> wrong",
+    "split shipment: large -> correct",
+    "restricted case: review -> review"
+  ],
+  "hybrid_retrieval.py": [
+    "E47: lexical=['belt'], dense=['thermal'], hybrid=['belt'], hit@1=True",
+    "halts when warm: lexical=[], dense=['thermal'], hybrid=['thermal'], hit@1=True"
+  ],
+  "procurement_contract.py": [
+    "matching quote: ready for review",
+    "wrong item: request mismatch",
+    "wrong price: catalogue mismatch",
+    "wrong quantity type: invalid shape",
+    "no authority: approval required",
+    "over budget: approval required"
+  ]
+}
