@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from memory_lab import Scope, ask, build_agent, databases, read_style, save_style
+from episode_search import fixture_store, recall_episodes
 
 
 class MemoryTests(unittest.TestCase):
@@ -63,6 +64,22 @@ class MemoryTests(unittest.TestCase):
                 self.assertEqual(list(agent.get_state_history(owner.thread("one"))), [])
                 self.assertEqual(ask(agent, owner, "one", "Hello.")["messages"], 1)
                 self.assertEqual(ask(agent, Scope("beta", "sam", 100), "one", "Continue.")["messages"], 3)
+
+    def test_episodic_retrieval(self):
+        store = fixture_store()
+        owner = Scope("acme", "sam", 100)
+        for query, expected in (
+            ("TLS certificate issue", ["INC-7"]),
+            ("database pool", ["INC-8"]),
+            ("laptop battery", []),
+        ):
+            self.assertEqual([item.key for item in recall_episodes(store, owner, query)], expected)
+        self.assertEqual(recall_episodes(store, Scope("acme", "sam", 200), "TLS"), [])
+        self.assertEqual(recall_episodes(store, Scope("acme", "lee", 100), "TLS"), [])
+        self.assertEqual(
+            [item.key for item in recall_episodes(store, Scope("beta", "sam", 100), "TLS")],
+            ["INC-11"],
+        )
 
     def test_summary_without_marker(self):
         scope = Scope("acme", "sam", 100)
