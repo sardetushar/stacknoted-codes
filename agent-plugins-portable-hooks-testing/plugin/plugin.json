@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "review-check",
+  "version": "0.1.0",
+  "description": "A small offline hook compatibility example."
+}
