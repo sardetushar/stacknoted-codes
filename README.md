@@ -7,3 +7,6 @@ Runnable examples from StackNoted. Each folder contains its own setup instructio
 - [BMad Method v7 lab](bmad-method-duplicate-claims/) - Fix a duplicate insurance claim on retry with Python, SQLite and nine acceptance tests.
 - [Agent guardrails for a fleet claim](agent-guardrails-fleet-claims/) - Test input, tool and output checks with Python and SQLite.
 - [Five GenAI engineering labs](genai-engineering-labs/) - Run examples for durable context, KV caching, model routing, hybrid retrieval and structured outputs.
+- [Gemini Helium agent migration](gemini-helium-agent-migration/) - Test native Google GenAI continuation signatures, tool response identities and migration configuration.
+- [Bounded agent execution controller](agent-persistence-stop-continue-approval/) - Test task completion, retries, denial and release approval using LangGraph.
+- [Agent Plugins 1.1 compatibility lab](agent-plugins-portable-hooks-testing/) - Validate portable hooks and skill fixtures against official schemas and execute a real Python hook subprocess.
