@@ -1,0 +1,2 @@
+langchain-core==1.9.5
+tiktoken==0.12.0
