@@ -10,3 +10,4 @@ Runnable examples from StackNoted. Each folder contains its own setup instructio
 - [Gemini Helium agent migration](gemini-helium-agent-migration/) - Test native Google GenAI continuation signatures, tool response identities and migration configuration.
 - [Bounded agent execution controller](agent-persistence-stop-continue-approval/) - Test task completion, retries, denial and release approval using LangGraph.
 - [Agent Plugins 1.1 compatibility lab](agent-plugins-portable-hooks-testing/) - Validate portable hooks and skill fixtures against official schemas and execute a real Python hook subprocess.
+- [Rattle-inspired contract verification lab](anthropic-rattle-formal-verification-ai-code/) - Explore weak specifications, off-by-one bounds, arithmetic overflow and inconsistent assumptions using Z3; includes an uncompiled Rattle syntax illustration.
