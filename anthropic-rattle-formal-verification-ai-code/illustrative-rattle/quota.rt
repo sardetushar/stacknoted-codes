@@ -1,0 +1,16 @@
+// Syntax illustration only. No native compiler or AnTT proof run was performed.
+// A complete Rattle crate would also require its Bazel rule and checked proofs.
+#[total]
+pub fn grant_zero(requested: u8, capacity: u8) -> u8
+    ensures { result ≤ capacity }
+{
+    0
+}
+
+#[total]
+pub fn grant(requested: u8, capacity: u8) -> u8
+    ensures { (result ≤ requested) × (result ≤ capacity)
+        × ((result ≡ requested) ⊎ (result ≡ capacity)) }
+{
+    if requested <= capacity { requested } else { capacity }
+}
