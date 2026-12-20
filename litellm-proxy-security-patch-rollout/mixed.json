@@ -1,0 +1,39 @@
+{
+  "approved": {
+    "version": "1.114.2",
+    "image_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "provenance_verified": true
+  },
+  "expected_ids": [
+    "proxy-a",
+    "proxy-b"
+  ],
+  "credential_review_complete": false,
+  "required_rotation_complete": false,
+  "replicas": [
+    {
+      "id": "proxy-a",
+      "installed_version": "1.114.2",
+      "image_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parse_request_body_like_route": true,
+      "checks": {
+        "health": true,
+        "authorization": true,
+        "routing": true,
+        "spend_accounting": true
+      }
+    },
+    {
+      "id": "proxy-b",
+      "installed_version": "1.114.0",
+      "image_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "parse_request_body_like_route": false,
+      "checks": {
+        "health": true,
+        "authorization": true,
+        "routing": true,
+        "spend_accounting": true
+      }
+    }
+  ]
+}
