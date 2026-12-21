@@ -1,0 +1,99 @@
+@prefix hr: <https://stacknoted.com/ontology/hr/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+hr:Model a owl:Ontology ;
+    owl:versionInfo "hr-semantic-v1" ;
+    rdfs:label "HR onboarding vocabulary" .
+
+hr:Hire a owl:Class ; rdfs:label "Approved or pending hire record" .
+hr:RoleProfile a owl:Class ; rdfs:subClassOf skos:Concept .
+hr:HireStatus a owl:Class ; rdfs:subClassOf skos:Concept .
+hr:BusinessAction a owl:Class .
+hr:ApprovalRole a owl:Class .
+hr:Capability a owl:Class .
+hr:RiskClass a owl:Class ; rdfs:subClassOf skos:Concept .
+hr:SourceMapping a owl:Class .
+hr:Metric a owl:Class .
+
+hr:roleProfile a owl:ObjectProperty ; rdfs:domain hr:Hire ; rdfs:range hr:RoleProfile .
+hr:hireStatus a owl:ObjectProperty ; rdfs:domain hr:Hire ; rdfs:range hr:HireStatus .
+hr:requiresAction a owl:ObjectProperty ; rdfs:domain hr:RoleProfile ; rdfs:range hr:BusinessAction .
+hr:requiresPredecessor a owl:ObjectProperty ; rdfs:domain hr:BusinessAction ; rdfs:range hr:BusinessAction .
+hr:requiresApprover a owl:ObjectProperty ; rdfs:range hr:ApprovalRole .
+hr:usesCapability a owl:ObjectProperty ; rdfs:domain hr:BusinessAction ; rdfs:range hr:Capability .
+hr:riskClass a owl:ObjectProperty ; rdfs:domain hr:BusinessAction ; rdfs:range hr:RiskClass .
+hr:mapsTo a owl:ObjectProperty ; rdfs:domain hr:SourceMapping .
+hr:code a owl:DatatypeProperty ; rdfs:range xsd:string .
+hr:sequence a owl:DatatypeProperty ; rdfs:range xsd:integer .
+hr:completionBarrier a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+hr:executable a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+
+hr:RoleTaxonomy a skos:ConceptScheme ; skos:prefLabel "Onboarding role profiles" .
+hr:Staff a hr:RoleProfile, skos:Concept ;
+    skos:inScheme hr:RoleTaxonomy ; skos:topConceptOf hr:RoleTaxonomy ;
+    hr:code "staff" ; hr:executable false ;
+    skos:prefLabel "Standard staff" ;
+    skos:definition "Shared onboarding setup requirements; abstract parent profile." .
+hr:Engineering a hr:RoleProfile, skos:Concept ;
+    skos:inScheme hr:RoleTaxonomy ; skos:broader hr:Staff ;
+    hr:code "engineering" ; hr:executable true ;
+    skos:prefLabel "Engineering employee" ; skos:altLabel "Engineering staff" ;
+    skos:definition "Canonical onboarding profile assigned by the authoritative HR process for engineering staff." .
+hr:Finance a hr:RoleProfile, skos:Concept ;
+    skos:inScheme hr:RoleTaxonomy ; skos:broader hr:Staff ;
+    hr:code "finance" ; hr:executable true ;
+    skos:prefLabel "Finance employee" ; skos:altLabel "Finance operations" ;
+    skos:definition "Canonical onboarding profile assigned by the authoritative HR process for finance staff." .
+
+hr:StatusTaxonomy a skos:ConceptScheme ; skos:prefLabel "Hire lifecycle status" .
+hr:Approved a hr:HireStatus, skos:Concept ; skos:inScheme hr:StatusTaxonomy ;
+    hr:code "approved" ; skos:prefLabel "Approved hire" ;
+    skos:definition "Authoritative hire process authorizes onboarding setup." .
+hr:Cancelled a hr:HireStatus, skos:Concept ; skos:inScheme hr:StatusTaxonomy ;
+    hr:code "cancelled" ; skos:prefLabel "Cancelled hire" ;
+    skos:definition "Onboarding must not continue." .
+hr:Pending a hr:HireStatus, skos:Concept ; skos:inScheme hr:StatusTaxonomy ;
+    hr:code "pending" ; skos:prefLabel "Pending hire" ;
+    skos:definition "Onboarding has not been authorized." .
+
+hr:RiskTaxonomy a skos:ConceptScheme ; skos:prefLabel "Onboarding action risk" .
+hr:Routine a hr:RiskClass, skos:Concept ; skos:inScheme hr:RiskTaxonomy ;
+    hr:code "routine" ; skos:prefLabel "Preauthorized routine action" .
+hr:Restricted a hr:RiskClass, skos:Concept ; skos:inScheme hr:RiskTaxonomy ;
+    hr:code "restricted" ; skos:prefLabel "Restricted action requiring explicit approval" .
+
+hr:Manager a hr:ApprovalRole ; hr:code "manager" ; rdfs:label "Authorized manager reviewer" .
+hr:Security a hr:ApprovalRole ; hr:code "security" ; rdfs:label "Authorized security reviewer" .
+hr:IdentityProvisioning a hr:Capability ; hr:code "identity" ; rdfs:label "Identity provisioning" .
+hr:ITSM a hr:Capability ; hr:code "itsm" ; rdfs:label "IT service management" .
+hr:Learning a hr:Capability ; hr:code "learning" ; rdfs:label "Training assignment" .
+hr:Notification a hr:Capability ; hr:code "notification" ; rdfs:label "Approved notification" .
+
+hr:CreateIdentity a hr:BusinessAction ; hr:code "create_identity" ;
+    rdfs:label "Create identity" ; hr:usesCapability hr:IdentityProvisioning ;
+    hr:sequence 10 ; hr:completionBarrier false .
+hr:StandardAccess a hr:BusinessAction ; hr:code "grant_standard_access" ;
+    rdfs:label "Grant base access" ; hr:usesCapability hr:IdentityProvisioning ;
+    hr:sequence 20 ; hr:completionBarrier false .
+hr:LaptopRequest a hr:BusinessAction ; hr:code "request_laptop" ;
+    rdfs:label "Request equipment" ; hr:usesCapability hr:ITSM ;
+    hr:sequence 30 ; hr:completionBarrier false .
+hr:TrainingAssignment a hr:BusinessAction ; hr:code "assign_training" ;
+    rdfs:label "Assign training" ; hr:usesCapability hr:Learning ;
+    hr:sequence 40 ; hr:completionBarrier false .
+hr:FinanceRead a hr:BusinessAction ; hr:code "grant_finance_read" ;
+    rdfs:label "Grant restricted finance read access" ; hr:usesCapability hr:IdentityProvisioning ;
+    hr:sequence 50 ; hr:completionBarrier false .
+hr:NotifyStatus a hr:BusinessAction ; hr:code "notify_onboarding_status" ;
+    rdfs:label "Notify verified setup status" ; hr:usesCapability hr:Notification ;
+    hr:sequence 60 ; hr:completionBarrier true .
+
+hr:ReceiptCoverage a hr:Metric ;
+    hr:code "setup_receipt_coverage" ;
+    skos:definition "Fraction of the approved plan's distinct actions with matching committed receipts." ;
+    hr:grain "tenant + hire + plan_hash" ;
+    hr:numerator "Distinct required actions with matching committed receipts" ;
+    hr:denominator "Distinct actions required by the validated plan" .
