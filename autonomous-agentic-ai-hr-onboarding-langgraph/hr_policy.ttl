@@ -1,0 +1,36 @@
+@prefix hr: <https://stacknoted.com/ontology/hr/> .
+
+# Approved policy facts, maintained separately from vocabulary and labels.
+hr:Policy hr:policyVersion "onboarding-v1" .
+hr:Staff hr:requiresAction hr:CreateIdentity, hr:StandardAccess,
+    hr:LaptopRequest, hr:TrainingAssignment, hr:NotifyStatus .
+hr:Finance hr:requiresAction hr:FinanceRead .
+hr:CreateIdentity hr:riskClass hr:Routine .
+hr:StandardAccess hr:riskClass hr:Routine .
+hr:LaptopRequest hr:riskClass hr:Routine .
+hr:TrainingAssignment hr:riskClass hr:Routine .
+hr:NotifyStatus hr:riskClass hr:Routine .
+hr:FinanceRead hr:riskClass hr:Restricted ;
+    hr:requiresApprover hr:Manager, hr:Security .
+hr:StandardAccess hr:requiresPredecessor hr:CreateIdentity .
+hr:TrainingAssignment hr:requiresPredecessor hr:CreateIdentity .
+hr:FinanceRead hr:requiresPredecessor hr:StandardAccess .
+
+# Explicit source mappings; never infer access from a text label.
+[] a hr:SourceMapping ; hr:sourceSystem "canonical" ; hr:field "profile" ; hr:sourceValue "engineering" ; hr:mapsTo hr:Engineering .
+[] a hr:SourceMapping ; hr:sourceSystem "canonical" ; hr:field "profile" ; hr:sourceValue "finance" ; hr:mapsTo hr:Finance .
+[] a hr:SourceMapping ; hr:sourceSystem "canonical" ; hr:field "status" ; hr:sourceValue "approved" ; hr:mapsTo hr:Approved .
+[] a hr:SourceMapping ; hr:sourceSystem "canonical" ; hr:field "status" ; hr:sourceValue "cancelled" ; hr:mapsTo hr:Cancelled .
+[] a hr:SourceMapping ; hr:sourceSystem "canonical" ; hr:field "status" ; hr:sourceValue "pending" ; hr:mapsTo hr:Pending .
+
+[] a hr:SourceMapping ; hr:sourceSystem "hris_a" ; hr:field "profile" ; hr:sourceValue "ENG-L2" ; hr:mapsTo hr:Engineering .
+[] a hr:SourceMapping ; hr:sourceSystem "hris_a" ; hr:field "profile" ; hr:sourceValue "FIN-OPS" ; hr:mapsTo hr:Finance .
+[] a hr:SourceMapping ; hr:sourceSystem "hris_a" ; hr:field "status" ; hr:sourceValue "READY" ; hr:mapsTo hr:Approved .
+[] a hr:SourceMapping ; hr:sourceSystem "hris_a" ; hr:field "status" ; hr:sourceValue "RESCINDED" ; hr:mapsTo hr:Cancelled .
+[] a hr:SourceMapping ; hr:sourceSystem "hris_a" ; hr:field "status" ; hr:sourceValue "DRAFT" ; hr:mapsTo hr:Pending .
+
+[] a hr:SourceMapping ; hr:sourceSystem "hris_b" ; hr:field "profile" ; hr:sourceValue "Engineering Staff" ; hr:mapsTo hr:Engineering .
+[] a hr:SourceMapping ; hr:sourceSystem "hris_b" ; hr:field "profile" ; hr:sourceValue "Finance Operations" ; hr:mapsTo hr:Finance .
+[] a hr:SourceMapping ; hr:sourceSystem "hris_b" ; hr:field "status" ; hr:sourceValue "ONBOARD_APPROVED" ; hr:mapsTo hr:Approved .
+[] a hr:SourceMapping ; hr:sourceSystem "hris_b" ; hr:field "status" ; hr:sourceValue "CANCELLED" ; hr:mapsTo hr:Cancelled .
+[] a hr:SourceMapping ; hr:sourceSystem "hris_b" ; hr:field "status" ; hr:sourceValue "UNDER_REVIEW" ; hr:mapsTo hr:Pending .

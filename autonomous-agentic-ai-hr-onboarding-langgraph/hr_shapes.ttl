@@ -1,0 +1,49 @@
+@prefix hr: <https://stacknoted.com/ontology/hr/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+hr:RoleShape a sh:NodeShape ; sh:targetClass hr:RoleProfile ;
+    sh:property [ sh:path hr:code ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:executable ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path skos:broader ; sh:class hr:RoleProfile ] ;
+    sh:property [ sh:path hr:requiresAction ; sh:class hr:BusinessAction ] ;
+    sh:property [ sh:path hr:requiresApprover ; sh:class hr:ApprovalRole ] .
+
+hr:ActionShape a sh:NodeShape ; sh:targetClass hr:BusinessAction ;
+    sh:property [ sh:path hr:code ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:sequence ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:completionBarrier ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:usesCapability ; sh:class hr:Capability ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:riskClass ; sh:class hr:RiskClass ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:requiresApprover ; sh:class hr:ApprovalRole ] ;
+    sh:property [ sh:path hr:requiresPredecessor ; sh:class hr:BusinessAction ] .
+
+hr:CodedEntityShape a sh:NodeShape ;
+    sh:targetClass hr:HireStatus, hr:ApprovalRole, hr:Capability, hr:Metric, hr:RiskClass ;
+    sh:property [ sh:path hr:code ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .
+
+hr:MappingShape a sh:NodeShape ; sh:targetClass hr:SourceMapping ;
+    sh:property [ sh:path hr:sourceSystem ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:field ; sh:in ("profile" "status") ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:sourceValue ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:mapsTo ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:class hr:RoleProfile ] [ sh:class hr:HireStatus ] ) ] .
+
+hr:MetricShape a sh:NodeShape ; sh:targetClass hr:Metric ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:grain ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:numerator ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:denominator ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+hr:HireShape a sh:NodeShape ; sh:targetClass hr:Hire ;
+    sh:property [ sh:path hr:tenant ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path hr:hireId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path hr:subjectReference ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path hr:revision ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path hr:roleProfile ; sh:class hr:RoleProfile ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hr:hireStatus ; sh:class hr:HireStatus ; sh:minCount 1 ; sh:maxCount 1 ] .
