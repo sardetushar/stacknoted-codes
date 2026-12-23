@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: llm}
+spec:
+  scaleTargetRef: {name: llm}
+  minReplicaCount: 1
+  maxReplicaCount: 2
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior: {scaleDown: {stabilizationWindowSeconds: 300}}
+  triggers:
+    - type: metrics-api
+      metadata:
+        url: http://llm.default.svc.cluster.local:8080/metrics
+        format: prometheus
+        valueLocation: llamacpp:requests_deferred
+        aggregateFromKubeServiceEndpoints: "true"
+        aggregationType: sum
+        targetValue: "4"   # waiting requests per replica

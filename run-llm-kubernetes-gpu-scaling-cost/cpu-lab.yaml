@@ -1,0 +1,27 @@
+# A real but tiny model on CPU, to watch how load shows up in the metrics. This is not a GPU benchmark.
+apiVersion: v1
+kind: Service
+metadata: {name: llm, labels: {app: llm}}
+spec:
+  selector: {app: llm}
+  ports: [{port: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: llm}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: llm}}
+  template:
+    metadata: {labels: {app: llm}}
+    spec:
+      containers:
+        - name: server
+          image: ghcr.io/ggml-org/llama.cpp@sha256:f023d5250214d4f28efa3edba6d095d8fe60cd8717d18f195135bf51827c4170
+          args: [--model, /models/qwen3-0.6b-q8_0.gguf, --host, 0.0.0.0, --port, "8080", --parallel, "4",
+                 --ctx-size, "4096", --threads, "3", --threads-batch, "3", --metrics, --no-webui]
+          readinessProbe: {httpGet: {path: /health, port: 8080}, periodSeconds: 1}
+          startupProbe: {httpGet: {path: /health, port: 8080}, periodSeconds: 2, failureThreshold: 60}
+          resources: {requests: {cpu: "3", memory: 1Gi}, limits: {cpu: "3", memory: 1500Mi}}
+          volumeMounts: [{name: models, mountPath: /models, readOnly: true}]
+      volumes: [{name: models, hostPath: {path: /models}}]

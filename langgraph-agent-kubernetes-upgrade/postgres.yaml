@@ -1,0 +1,23 @@
+# For this lab only. It has no persistent volume and a throwaway password.
+apiVersion: v1
+kind: Service
+metadata: {name: postgres}
+spec:
+  selector: {app: postgres}
+  ports: [{port: 5432}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: postgres}
+spec:
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      nodeSelector: {node-role.kubernetes.io/control-plane: ""}
+      tolerations: [{key: node-role.kubernetes.io/control-plane, operator: Exists}]
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env: [{name: POSTGRES_PASSWORD, value: lab-only}]
+          readinessProbe: {exec: {command: [pg_isready, -U, postgres]}, periodSeconds: 2}
