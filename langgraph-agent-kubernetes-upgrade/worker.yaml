@@ -1,0 +1,26 @@
+# Lab values: steps take 5 s, so 6 s of grace lets one step finish and 15 s of lease outlives any step.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: agent-worker}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: agent-worker}}
+  template:
+    metadata: {labels: {app: agent-worker}}
+    spec:
+      terminationGracePeriodSeconds: 6   # longer than the slowest single step
+      initContainers:
+        - name: create-tables
+          image: agent-worker:2
+          args: [setup]
+          env: &env
+            - {name: DATABASE_URL, value: "postgresql://postgres:lab-only@postgres:5432/agents"}
+            - {name: STEP_SECONDS, value: "5"}
+            - {name: LEASE_SECONDS, value: "15"}   # longer than the slowest single step
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+      containers:
+        - name: worker
+          image: agent-worker:2
+          env: *env
+          resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 256Mi}}

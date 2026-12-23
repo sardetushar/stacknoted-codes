@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata: {name: model}
+spec:
+  selector: {app: model}
+  ports: [{port: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: model}
+spec:
+  replicas: 1
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: model}}
+  template:
+    metadata: {labels: {app: model}}
+    spec:
+      terminationGracePeriodSeconds: 30   # longer than the longest answer
+      containers:
+        - name: server
+          image: python:3.13-slim
+          command: [python, /code/model_server.py]
+          env:
+            - {name: FINISH_REQUESTS, value: "on"}
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          readinessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 1, failureThreshold: 1}
+          resources: {limits: {example.com/gpu: 1}}
+          volumeMounts: [{name: code, mountPath: /code}]
+      volumes: [{name: code, configMap: {name: lab-code}}]

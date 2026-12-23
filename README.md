@@ -11,3 +11,6 @@ Runnable examples from StackNoted. Each folder contains its own setup instructio
 - [Bounded agent execution controller](agent-persistence-stop-continue-approval/) - Test task completion, retries, denial and release approval using LangGraph.
 - [Agent Plugins 1.1 compatibility lab](agent-plugins-portable-hooks-testing/) - Validate portable hooks and skill fixtures against official schemas and execute a real Python hook subprocess.
 - [Rattle-inspired contract verification lab](anthropic-rattle-formal-verification-ai-code/) - Explore weak specifications, off-by-one bounds, arithmetic overflow and inconsistent assumptions using Z3; includes an uncompiled Rattle syntax illustration.
+- [LangGraph agent state through a Kubernetes upgrade](langgraph-agent-kubernetes-upgrade/) - Interrupt a refund worker in six ways on a kind cluster and count the refunds with Postgres checkpoints, SIGTERM handling and operation keys.
+- [GPU node drains without model downtime](kubernetes-upgrade-gpu-ai-workloads/) - Compare failed requests across six drain setups using pretend GPUs and a slow-loading stand-in server.
+- [Running an LLM on Kubernetes](run-llm-kubernetes-gpu-scaling-cost/) - Load-test a small model on CPU, scale it on waiting requests with KEDA and work out cost per million tokens.
