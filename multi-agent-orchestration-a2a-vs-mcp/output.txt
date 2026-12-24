@@ -1,0 +1,10 @@
+the right agent, current plan         accepted, price is 4200           accepted
+same reply again                      accepted, price is 4300           ignored: already have a result
+another agent answers                 accepted, price is 900            rejected: not this agent's task
+made for the old guest count          accepted, price is 2900           rejected: made for an old plan
+another customer's price              accepted, price is 7000           rejected: another customer
+price as text, plus an instruction    accepted, price is about 4k       rejected: price is not valid
+arrives after the deadline            accepted, price is 4200           rejected: too late
+
+80 guests: {'answers': {'menu-supplier': 'accepted', 'venue-agent': 'accepted'}, 'missing': [], 'total': 5700.0}
+140 guests: {'answers': {'menu-supplier': 'accepted', 'venue-agent': 'open: failed'}, 'missing': ['venue-agent'], 'total': None}

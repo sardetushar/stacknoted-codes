@@ -1,0 +1,9 @@
+limit per session (run_limit=5), 4 starts       20
+limit per job (thread_limit=5), 4 starts        5
+limit per job, but nothing saved                20
+outage, 3 layers with 3 tries each              27
+outage, one layer with 3 tries                  3
+outage, 3 layers sharing 4 retries              5
+
+simple restart {'watchdog restart': 'finished', 'items written while stopped': 3, 'after Ana allows it': 'finished', 'items written': 10, 'times item 7 was written': 2}
+saved stop + check first {'watchdog restart': 'stopped', 'items written while stopped': 0, 'after Ana allows it': 'finished', 'items written': 10, 'times item 7 was written': 1}

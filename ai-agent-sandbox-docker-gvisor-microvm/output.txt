@@ -1,0 +1,35 @@
+$ python levels.py
+                                      plain process           clean environment       clean + proxy setting
+sees the demo key in its environment  yes                     no                      no
+reads the demo key file               yes                     yes                     yes
+writes in its own folder              yes                     yes                     yes
+writes in the folder next door        yes                     yes                     yes
+reaches the allowed server            yes                     yes                     yes
+reaches another server                yes                     yes                     no
+reaches it with a direct connection   yes                     yes                     yes
+kernel                                Windows 11              Windows 11              Windows 11
+
+$ python levels.py --docker
+                                      default                 folders shared          locked down             locked down + proxy
+sees the demo key in its environment  no                      no                      no                      no
+reads the demo key file               no                      yes                     no                      no
+writes in its own folder              yes                     yes                     yes                     yes
+writes in the folder next door        no                      yes                     no                      no
+reaches the allowed server            yes                     yes                     no                      yes
+reaches another server                yes                     yes                     no                      no
+reaches it with a direct connection   yes                     yes                     no                      no
+kernel                                Linux 6.18.58.1-micros  Linux 6.18.58.1-micros  Linux 6.18.58.1-micros  Linux 6.18.58.1-micros
+
+$ sh gvisor_lab.sh FOLDER
+runsc version release-20261224.0
+spec: 1.2.1
+Loaded image: python:3.14-slim
+                                      gVisor, default         gVisor, locked down
+sees the demo key in its environment  no                      no
+reads the demo key file               no                      no
+writes in its own folder              yes                     yes
+writes in the folder next door        no                      no
+reaches the allowed server            yes                     no
+reaches another server                yes                     no
+reaches it with a direct connection   yes                     no
+kernel                                Linux 4.19.0-gvisor     Linux 4.19.0-gvisor
