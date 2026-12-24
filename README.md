@@ -15,3 +15,4 @@ Runnable examples from StackNoted. Each folder contains its own setup instructio
 - [GPU node drains without model downtime](kubernetes-upgrade-gpu-ai-workloads/) - Compare failed requests across six drain setups using pretend GPUs and a slow-loading stand-in server.
 - [Running an LLM on Kubernetes](run-llm-kubernetes-gpu-scaling-cost/) - Load-test a small model on CPU, scale it on waiting requests with KEDA and work out cost per million tokens.
 - [Voice agent interruption latency](voice-agent-interruption-latency/) - Generate three two-track test recordings and check old-answer tail and recovery time with the Python standard library.
+- [AI agent harness: remove one control at a time](ai-agent-harness-architecture/) - Run a scripted LangChain agent with and without a permission gate, a call limit and a verifier, and compare what the requester is told.
