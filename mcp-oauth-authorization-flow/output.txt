@@ -1,0 +1,27 @@
+The sign-in, request by request
+  tickets  POST  /mcp                                          401
+  tickets  GET   /.well-known/oauth-protected-resource/mcp     200
+  login    GET   /.well-known/oauth-authorization-server       200
+  login    POST  /register                                     201
+  login    GET   /authorize                                    307
+  login    POST  /token                                        200
+  tickets  POST  /mcp                                          200
+  tickets  POST  /mcp                                          200
+  tickets  POST  /mcp                                          200
+What the browser carried: client_id, code_challenge, code_challenge_method, redirect_uri, resource, response_type, scope, state
+401 header: Bearer resource_metadata="http://127.0.0.1:58467/.well-known/oauth-protected-resource/mcp", scope="tickets:read"
+
+sign in and read                                     ticket 7 is open
+close without the scope                              TOOL ERROR: Error executing tool close_ticket: This needs the tickets:write scope.
+no token                                             401
+expired token                                        401
+token for another API                                401
+token without the required scope                     403
+bad token through the SDK                            AuthorizationRequiredError: token_rejected
+token for another API, audience check off            ticket 7 is open
+login server ignores resource                        OAuthError: new_token_rejected
+server advertises localhost, client uses 127.0.0.1   OAuthError: resource_mismatch
+login server does not advertise PKCE                 OAuthError: pkce_not_advertised
+callback names another issuer                        AuthorizationFailedError: iss_mismatch
+mislabelled tool with write scope                    tidied, ticket is now closed
+mislabelled tool with read scope                     TOOL ERROR: Error executing tool tidy_ticket: This needs the tickets:write scope. Ticket is still open.

@@ -1,0 +1,16 @@
+plain: save the document's rule          saved
+checked: save the document's rule        waiting for a person
+plain: next week, agent believes it      True
+checked: next week, agent believes it    False
+delete one entry, agent believes it      True
+forget the source, removed               approval-note, summary
+forget the source, agent believes it     False
+rebuild from                             {'summary': ['window']}
+still knows the real rule                Priya must approve every release. [person:priya]
+nightly import tries again               refused: blocked or missing source
+Priya hands over to Sam                  saved
+after the hand-over                      Sam must approve every release. [person:priya]
+
+after reading the document: waiting for a person
+the user's own note: saved
+next session recalls: ['Release on Tuesday mornings. [person:sam]']

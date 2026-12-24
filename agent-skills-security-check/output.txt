@@ -1,0 +1,22 @@
+clean, before approval
+  inspect: nothing flagged
+  verify:  release-notes: never approved
+clean, approved
+  inspect: nothing flagged
+  verify:  match
+script added later
+  inspect: scripts/check.mjs: executable file; SKILL.md:7: command that runs when the skill loads; SKILL.md:4: pre-approved tools
+  verify:  release-notes/scripts/check.mjs: added; release-notes/SKILL.md: changed
+one sentence changed
+  inspect: nothing flagged
+  verify:  release-notes/SKILL.md: changed
+changed, ran, put back
+  inspect: nothing flagged
+  verify:  match
+bad version approved
+  inspect: scripts/check.mjs: executable file; SKILL.md:7: command that runs when the skill loads; SKILL.md:4: pre-approved tools
+  verify:  match
+MCP tickets: runs `npx -y example-tickets-mcp@latest` (NO EXACT VERSION)
+MCP calendar: runs `npx -y example-calendar-mcp@2.4.1`
+MCP search: remote server https://mcp.example.com/search
+hook SessionStart: runs `node .agents/hooks/start.mjs`

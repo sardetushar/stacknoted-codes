@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tickets": {"command": "npx", "args": ["-y", "example-tickets-mcp@latest"]},
+    "calendar": {"command": "npx", "args": ["-y", "example-calendar-mcp@2.4.1"]},
+    "search": {"url": "https://mcp.example.com/search"}
+  },
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command", "command": "node .agents/hooks/start.mjs"}]}]
+  }
+}

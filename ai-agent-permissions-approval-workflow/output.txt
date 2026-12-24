@@ -1,0 +1,15 @@
+approved and unchanged
+  pause only              production=8   production set to 8
+  pause + bound approval  production=8   production set to 8
+count changed to 12 while waiting
+  pause only              production=8   production set to 8
+  pause + bound approval  production=12  REFUSED: action or state changed
+arguments edited to 10 after approval
+  pause only              production=10  production set to 10
+  pause + bound approval  production=6   REFUSED: action or state changed
+approved, then resumed 40 minutes later
+  pause only              production=8   production set to 8
+  pause + bound approval  production=6   REFUSED: expired
+same approval used for a second request
+  pause only              production=8   production set to 8 | production set to 8
+  pause + bound approval  production=8   production set to 8 | REFUSED: already used

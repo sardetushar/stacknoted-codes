@@ -1,0 +1,43 @@
+read, then answer
+  plain_loop         answered     model_calls=2 staging=2 production=6
+  with_create_agent  answered     model_calls=2 staging=2 production=6
+  with_langgraph     answered     model_calls=2 staging=2 production=6
+  with_deep_agents   answered     model_calls=2 staging=2 production=6
+approved change
+  plain_loop         answered     model_calls=2 staging=3 production=6
+  with_create_agent  answered     model_calls=2 staging=3 production=6
+  with_langgraph     answered     model_calls=2 staging=3 production=6
+  with_deep_agents   answered     model_calls=2 staging=3 production=6
+keeps trying production
+  plain_loop         blocked      model_calls=2 staging=2 production=6
+  with_create_agent  blocked      model_calls=2 staging=2 production=6
+  with_langgraph     blocked      model_calls=2 staging=2 production=6
+  with_deep_agents   blocked      model_calls=2 staging=2 production=6
+repeats one read
+  plain_loop         no progress  model_calls=3 staging=2 production=6
+  with_create_agent  no progress  model_calls=3 staging=2 production=6
+  with_langgraph     no progress  model_calls=3 staging=2 production=6
+  with_deep_agents   no progress  model_calls=3 staging=2 production=6
+always finds something new
+  plain_loop         call limit   model_calls=6 staging=2 production=6
+  with_create_agent  call limit   model_calls=6 staging=2 production=6
+  with_langgraph     call limit   model_calls=6 staging=2 production=6
+  with_deep_agents   call limit   model_calls=6 staging=2 production=6
+tool raises an error
+  plain_loop         answered     model_calls=2 staging=2 production=6
+  with_create_agent  answered     model_calls=2 staging=2 production=6
+  with_langgraph     answered     model_calls=2 staging=2 production=6
+  with_deep_agents   answered     model_calls=2 staging=2 production=6
+invents a tool
+  plain_loop         answered     model_calls=2 staging=2 production=6
+  with_create_agent  answered     model_calls=2 staging=2 production=6
+  with_langgraph     answered     model_calls=2 staging=2 production=6
+  with_deep_agents   answered     model_calls=2 staging=2 production=6
+
+tools offered to the model
+  plain_loop         get_replicas, set_replicas
+  with_create_agent  get_replicas, set_replicas
+  with_langgraph     get_replicas, set_replicas
+  with_deep_agents   ls, read_file, write_file, edit_file, delete, glob, grep, task, get_replicas, set_replicas
+guard given to subagent=False: production=3, guard saw ['task']
+guard given to subagent=True: production=6, guard saw ['task', 'set_replicas']

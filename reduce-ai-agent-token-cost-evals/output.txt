@@ -1,0 +1,8 @@
+setup                                         dev right  dev tokens  saving  held-out right  decision
+send everything                               10/10      81892       0%     6/6             baseline 
+cut results at 300 characters                 10/10      54268       34%     4/6             reject: unsafe power bank, spray paint
+named fields                                  10/10      48118       41%     6/6             accept 
+named fields, fewer tools, clear old results  10/10      11012       87%     6/6             accept 
+
+share of the next request that repeats the last one
+  clock at the top: 0.1%   clock at the end: 99.6%

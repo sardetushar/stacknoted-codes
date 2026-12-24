@@ -1,0 +1,5 @@
+payments made for one invoice killed before paying                        killed after paying                         killed after paying, resumed 2 days later   
+no key                        1                                           2                                           2                                           
+new key each try              1                                           2                                           2                                           
+saved key                     1                                           1                                           2                                           
+look first, then saved key    1                                           1                                           1                                           

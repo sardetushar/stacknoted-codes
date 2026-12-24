@@ -1,0 +1,18 @@
+Ana's own token
+  read order 1042                        read 1042 done
+  refund order 1042                      refund 1042 done
+  use it 10 minutes later                read 1042 done
+  log entry                              ana: read 1042
+Delegated token
+  read order 1042                        read 1042 done
+  refund order 1042                      REFUSED: InvalidAudienceError
+  order token, refund permission         REFUSED: missing scope refunds:write
+  helper reads                           read 1042 done
+  helper asks to refund                  REFUSED: scope is wider than the person or the agent allows
+  helper uses Ana's session              REFUSED: InvalidAudienceError
+  use it 10 minutes later                REFUSED: ExpiredSignatureError
+  new token after the agent is removed   REFUSED: agent is not registered
+  old token after the agent is removed   read 1042 done
+  log entries                            ana via refund-agent: read 1042; ana via summary-helper: read 1042
+orders log: ana via refund-agent: read 1042
+token in the conversation: False

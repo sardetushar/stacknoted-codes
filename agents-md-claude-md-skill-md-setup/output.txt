@@ -1,0 +1,26 @@
+AGENTS.md only
+  Codex:       AGENTS.md
+  Claude Code: AGENTS.md
+CLAUDE.md only
+  Codex:       nothing
+  Claude Code: CLAUDE.md
+  ! Codex finds no instructions
+both, written separately
+  Codex:       AGENTS.md
+  Claude Code: CLAUDE.md
+  ! Claude Code skips AGENTS.md because CLAUDE.md exists
+  ! different test commands: `npm test` in AGENTS.md, `npm run test:all` in CLAUDE.md
+CLAUDE.md imports AGENTS.md
+  Codex:       AGENTS.md
+  Claude Code: CLAUDE.md, AGENTS.md
+one person adds CLAUDE.local.md
+  Codex:       AGENTS.md
+  Claude Code: CLAUDE.local.md
+  ! Claude Code skips AGENTS.md because CLAUDE.local.md exists
+AGENTS.override.md added
+  Codex:       AGENTS.override.md
+  Claude Code: AGENTS.md
+renamed file
+  Codex:       AGENTS.md
+  Claude Code: AGENTS.md
+  ! AGENTS.md points to missing docs/testing.md

@@ -1,0 +1,18 @@
+fault                       orders  asked  log  ending
+nothing goes wrong          1       1      4    ordered PO-1
+supplier down once          1       1      5    ordered PO-1
+supplier stays down         0       0      5    stopped: a fact is missing
+approval waits 40 minutes   1       2      8    ordered PO-1
+price goes from 12 to 19    1       2      8    ordered PO-1
+order placed, answer lost   1       1      5    ordered PO-1
+order agent loses access    0       1      4    refused: access removed
+
+audit log: approval waits 40 minutes
+    0 min  stock-agent  read stock  {'result': 4}  cef340bd
+    0 min  price-agent  read price  {'result': 12}  b8588847
+    0 min  ben          approved    {'order': 'desk lamps', 'count': 40, 'price': 12, 'total': 480}  48923705
+   40 min  order-agent  refused     {'reason': 'approval expired'}  ff6ee63d
+   40 min  stock-agent  read stock  {'result': 4}  ce14900a
+   40 min  price-agent  read price  {'result': 12}  a87f43ba
+   40 min  ben          approved    {'order': 'desk lamps', 'count': 40, 'price': 12, 'total': 480}  c585725f
+   40 min  order-agent  ordered     {'receipt': 'PO-1', 'reference': 'restock-2026-12-24'}  e167c9be
