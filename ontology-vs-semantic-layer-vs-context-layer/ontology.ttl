@@ -1,0 +1,19 @@
+@prefix : <https://example.com/shop#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# What exists in the shop, and what counts as what.
+:Furniture rdfs:subClassOf :Product .
+:Seating   rdfs:subClassOf :Furniture .
+:Chair     rdfs:subClassOf :Seating .
+:Desk      rdfs:subClassOf :Furniture .
+:Homeware  rdfs:subClassOf :Product .
+:Lamp      rdfs:subClassOf :Homeware .
+:Mug       rdfs:subClassOf :Homeware .
+:Rug       rdfs:subClassOf :Homeware .
+
+# How the things relate.
+:contains rdfs:domain :Order   ; rdfs:range :Product .
+:placedBy rdfs:domain :Order   ; rdfs:range :Customer .
+:soldBy   rdfs:domain :Order   ; rdfs:range :Shop .
+:paidFor  rdfs:domain :Payment ; rdfs:range :Order .
+:returns  rdfs:domain :Refund  ; rdfs:range :Order .

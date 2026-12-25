@@ -1,0 +1,17 @@
+sources:
+  - name: feed
+    schema: main
+    tables:
+      - name: sales_file
+
+models:
+  - name: sales
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: amount
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [paid, cancelled]}

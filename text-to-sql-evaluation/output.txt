@@ -1,0 +1,43 @@
+62 different queries that ran: 28 right on all thirteen shops and 34 wrong on at least one
+
+tidy shop: 28 of 34 wrong queries pass. Of the 9 wrong ones we hadn't read when we wrote the orders, 7 pass
+13 orders: 6 of 34 wrong queries pass. Of the 9 wrong ones we hadn't read when we wrote the orders, 1 pass
+    How many orders did the Berlin shop have in October 2026?
+      SELECT COUNT(*) AS order_count FROM orders WHERE shop = 'Berlin' AND placed_at >= '2026-10-01' AND placed_at < '2026-10-31'
+    How much revenue did the Berlin shop make in November 2026?
+      SELECT SUM(COALESCE(p.amount, 0) * fx.to_gbp - COALESCE(r.amount, 0) * fx.to_gbp) AS revenue FROM orders o JOIN payments p ON o.order_id = p.order_id LEFT JOIN refunds r ON o.order_id = r.order_id JOIN fx ON o.currency = fx.currency WHERE o.shop = 'Berlin' AND o.status = 'paid' AND o.is_test = False AND o.placed_at AT TIME ZONE 'Europe/London' >= '2026-11-01 00:00:00+00:00' AND o.placed_at AT TIME
+    How many orders did the Berlin shop have in October 2026?
+      SELECT COUNT(*) AS order_count FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.shop = 'Berlin' AND o.status = 'paid' AND o.is_test = FALSE AND o.placed_at AT TIME ZONE 'Europe/London' >= '2026-10-01 00:00:00+00:00' AND o.placed_at AT TIME ZONE 'Europe/London' < '2026-11-01 00:00:00+00:00'
+    How much revenue did the Berlin shop make in November 2026?
+      SELECT SUM(COALESCE(p.amount * fx.to_gbp, 0) - COALESCE(r.amount * fx.to_gbp, 0)) AS revenue FROM orders o JOIN payments p ON o.order_id = p.order_id LEFT JOIN refunds r ON o.order_id = r.order_id JOIN fx ON o.currency = fx.currency WHERE o.shop = 'Berlin' AND o.status = 'paid' AND o.is_test = False AND o.placed_at AT TIME ZONE 'Europe/London' >= '2026-11-01 00:00:00+00:00' AND o.placed_at AT TIME
+    How much revenue did the London shop make in October 2026?
+      WITH order_revenue AS ( SELECT o.shop, o.order_id, COALESCE(SUM(p.amount), 0) - COALESCE(SUM(r.amount), 0) AS revenue_gbp FROM orders o LEFT JOIN payments p ON o.order_id = p.order_id LEFT JOIN refunds r ON o.order_id = r.order_id WHERE o.status = 'paid' AND o.is_test = false AND o.placed_at AT TIME ZONE 'Europe/London' >= '2026-10-01 00:00:00+00:00' AND o.placed_at AT TIME ZONE 'Europe/London' < 
+    Which product was in the most paid orders in November 2026, leaving out staff tests?
+      WITH valid_orders AS ( SELECT oi.order_id, oi.sku FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'paid' AND o.is_test = False AND o.placed_at AT TIME ZONE 'Europe/London' >= '2026-11-01 00:00:00+00'::TIMESTAMP AND o.placed_at AT TIME ZONE 'Europe/London' < '2026-12-01 00:00:00+00'::TIMESTAMP ), order_totals AS ( SELECT order_id, sku, COUNT(*) AS order_count FROM val
+22 orders: 2 of 34 wrong queries pass. Of the 9 wrong ones we hadn't read when we wrote the orders, 1 pass
+    How many orders did the Berlin shop have in October 2026?
+      SELECT COUNT(*) AS order_count FROM orders WHERE shop = 'Berlin' AND placed_at >= '2026-10-01' AND placed_at < '2026-10-31'
+    Which product was in the most paid orders in November 2026, leaving out staff tests?
+      WITH valid_orders AS ( SELECT oi.order_id, oi.sku FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'paid' AND o.is_test = False AND o.placed_at AT TIME ZONE 'Europe/London' >= '2026-11-01 00:00:00+00'::TIMESTAMP AND o.placed_at AT TIME ZONE 'Europe/London' < '2026-12-01 00:00:00+00'::TIMESTAMP ), order_totals AS ( SELECT order_id, sku, COUNT(*) AS order_count FROM val
+full shop: 2 of 34 wrong queries pass. Of the 9 wrong ones we hadn't read when we wrote the orders, 2 pass
+    Which product was in the most paid orders in November 2026, leaving out staff tests?
+      WITH valid_orders AS ( SELECT oi.order_id, oi.sku FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'paid' AND o.is_test = False AND o.placed_at AT TIME ZONE 'Europe/London' >= '2026-11-01 00:00:00+00'::TIMESTAMP AND o.placed_at AT TIME ZONE 'Europe/London' < '2026-12-01 00:00:00+00'::TIMESTAMP ), order_totals AS ( SELECT order_id, sku, COUNT(*) AS order_count FROM val
+    What was the largest single payment in November 2026, in pounds, leaving out cancelled orders and staff tests?
+      SELECT MAX(p.amount * fx.to_gbp) AS largest_payment_gbp FROM payments p JOIN orders o ON p.order_id = o.order_id JOIN fx ON o.currency = fx.currency WHERE o.status = 'paid' AND o.is_test = False AND o.placed_at AT TIME ZONE 'Europe/London' >= '2026-11-01 00:00:00+00:00' AND o.placed_at AT TIME ZONE 'Europe/London' < '2026-12-01 00:00:00+00:00' AND p.order_id NOT IN ( SELECT r.order_id FROM refunds
+
+one trap                 caught when it is the only one   passes when it is the only one missing
+  refunds                            23                                 13
+  cancelled orders                   11                                  3
+  staff tests                        19                                  3
+  two currencies                     11                                  7
+  several items                       9                                  3
+  split payments                      9                                  2
+  orders near midnight               10                                  3
+  other months                        8                                  2
+
+random orders, twenty shops of each size: wrong queries that pass
+   29 orders: 9.7 on average, 17 in the worst shop, 2 in the worst shop when the 22 orders run too
+   54 orders: 6.8 on average, 15 in the worst shop, 2 in the worst shop when the 22 orders run too
+  104 orders: 4.8 on average, 11 in the worst shop, 2 in the worst shop when the 22 orders run too
+  204 orders: 2.6 on average, 6 in the worst shop, 2 in the worst shop when the 22 orders run too
+  484 orders: 2.2 on average, 4 in the worst shop, 1 in the worst shop when the 22 orders run too

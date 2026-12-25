@@ -33,3 +33,15 @@ Runnable examples from StackNoted. Each folder contains its own setup instructio
 - [A complete multi-agent harness, broken in six places](production-ai-agent-architecture/) - Run one order through a small LangGraph system and break each part in turn.
 - [KV cache and prefix caching, with real timings](llm-kv-cache-prefix-caching-prefill-decode/) - Time a local model on cold, repeated and changed prompts and see how many tokens the server reused. Python standard library only.
 - [Five ways to ask a model for JSON](structured-outputs-constrained-decoding-tool-calls/) - Count unreadable replies, wrong quotes and needless refusals in 270 saved replies, or collect your own with a local model.
+- [Check whether data is ready for an agent](ai-ready-data-for-ai-agents/) - Ask one shop for its November revenue eight times, then give an agent one checked tool. Python and DuckDB.
+- [One shop as an ontology, a semantic layer and a context layer](ontology-vs-semantic-layer-vs-context-layer/) - Ask the same questions of all three and see which job each one does.
+- [Semantic layer or text-to-SQL, tested both ways](semantic-layer-vs-text-to-sql/) - Score 162 saved replies from a small local model, or collect your own.
+- [A text-to-SQL agent that knows when to say no](text-to-sql-agent-langgraph/) - Run 40 questions through a LangGraph agent with a read-only copy and a query check, with 300 saved replies.
+- [Grade text-to-SQL by its answers](text-to-sql-evaluation/) - Compare 62 saved queries on tidy and untidy data and count the wrong ones that slip through.
+- [Limit what an agent can read in Postgres](postgres-row-level-security-ai-agents/) - Try ten queries against four setups. Needs an empty test server.
+- [Data contracts for a feed an agent reads](data-contracts-for-ai-agents/) - Change a sales file in seven ways and see which checks notice.
+- [Tie a failed data check to the answers it affects](data-quality-checks-ai-agents/) - Break the data in ten ways and compare warning the agent with refusing to answer.
+- [Trace an answer back to its rows](data-lineage-ai-answers/) - Save a receipt with each number and follow it to a line in a file.
+- [Move dbt metrics with Apache Ossie](apache-ossie-open-semantic-interchange/) - Convert eight metrics and compare every number with a plain Python answer.
+- [Check a data fix before it runs](ai-agents-for-data-engineering/) - Put six proposed fixes through dbt's tests and a comparison with last night's table.
+- [The full build, from feed to answer](data-architecture-for-ai-agents/) - Break a small data stack in six ways and remove one safeguard at a time.

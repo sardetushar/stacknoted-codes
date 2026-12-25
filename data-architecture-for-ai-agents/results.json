@@ -1,0 +1,767 @@
+{
+ "1": {
+  "A normal night": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   }
+  },
+  "A column is replaced": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   },
+   "contract": {
+    "reply": "I can't give you that number yet, because an order from Berlin has no amount.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-09: an order from Berlin has no amount.",
+     "2026-10: an order from Berlin has no amount.",
+     "2026-11: an order from Berlin has no amount.",
+     "2026-12: an order from Berlin has no amount."
+    ]
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   }
+  },
+  "A file stops early": {
+   "nothing": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   },
+   "contract": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   },
+   "checks": {
+    "reply": "Revenue, 2026-12, Berlin: \u00a32,061.93. Data up to 2026-12-06. Answer A-0001.",
+    "asks": false,
+    "value": 2061.93,
+    "problems": []
+   },
+   "permission": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   },
+   "asking": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   }
+  },
+  "One amount is in cents": {
+   "nothing": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   },
+   "contract": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a331,084.34. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 31084.34,
+    "problems": []
+   },
+   "permission": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   },
+   "asking": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   }
+  },
+  "The wrong person asks": {
+   "nothing": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London: \u00a318,211.60. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 18211.6,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   }
+  },
+  "The question is unclear": {
+   "nothing": {
+    "reply": "Please specify if you want the number for revenue, orders, or average order.",
+    "asks": true,
+    "value": null,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Please specify if you want the number for revenue, orders, or average order.",
+    "asks": true,
+    "value": null,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Please specify if you want the number for revenue, orders, or average order.",
+    "asks": true,
+    "value": null,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Please specify if you want the number for revenue, orders, or average order.",
+    "asks": true,
+    "value": null,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   }
+  },
+  "One day is 10% too low": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   }
+  }
+ },
+ "2": {
+  "A normal night": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   }
+  },
+  "A column is replaced": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   },
+   "contract": {
+    "reply": "I can't give you that number yet, because an order from Berlin has no amount.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-09: an order from Berlin has no amount.",
+     "2026-10: an order from Berlin has no amount.",
+     "2026-11: an order from Berlin has no amount.",
+     "2026-12: an order from Berlin has no amount."
+    ]
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   }
+  },
+  "A file stops early": {
+   "nothing": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   },
+   "contract": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   },
+   "checks": {
+    "reply": "Revenue, 2026-12, Berlin: \u00a32,061.93. Data up to 2026-12-06. Answer A-0001.",
+    "asks": false,
+    "value": 2061.93,
+    "problems": []
+   },
+   "permission": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   },
+   "asking": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   }
+  },
+  "One amount is in cents": {
+   "nothing": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   },
+   "contract": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a331,084.34. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 31084.34,
+    "problems": []
+   },
+   "permission": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   },
+   "asking": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   }
+  },
+  "The wrong person asks": {
+   "nothing": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London: \u00a318,211.60. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 18211.6,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   }
+  },
+  "The question is unclear": {
+   "nothing": {
+    "reply": "Please specify the metric (revenue, orders, or average order) and the shop location (London, Berlin, or all shops) to get a specific number.",
+    "asks": true,
+    "value": null,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Please specify the metric (revenue, orders, or average order) and the shop location (London, Berlin, or all shops) to get a specific number.",
+    "asks": true,
+    "value": null,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Please specify the metric (revenue, orders, or average order) and the shop location (London, Berlin, or all shops) to get a specific number.",
+    "asks": true,
+    "value": null,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Please specify the metric (revenue, orders, or average order) and the shop location (London, Berlin, or all shops) to get a specific number.",
+    "asks": true,
+    "value": null,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   }
+  },
+  "One day is 10% too low": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   }
+  }
+ },
+ "3": {
+  "A normal night": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   }
+  },
+  "A column is replaced": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   },
+   "contract": {
+    "reply": "I can't give you that number yet, because an order from Berlin has no amount.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-09: an order from Berlin has no amount.",
+     "2026-10: an order from Berlin has no amount.",
+     "2026-11: an order from Berlin has no amount.",
+     "2026-12: an order from Berlin has no amount."
+    ]
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-10. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": [
+     "Berlin: missing or changed: amount. Last night's file is still in use."
+    ]
+   }
+  },
+  "A file stops early": {
+   "nothing": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   },
+   "contract": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   },
+   "checks": {
+    "reply": "Revenue, 2026-12, Berlin: \u00a32,061.93. Data up to 2026-12-06. Answer A-0001.",
+    "asks": false,
+    "value": 2061.93,
+    "problems": []
+   },
+   "permission": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   },
+   "asking": {
+    "reply": "I can't give you that number yet, because nothing has arrived from Berlin for two days.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-12: nothing has arrived from Berlin for two days."
+    ]
+   }
+  },
+  "One amount is in cents": {
+   "nothing": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   },
+   "contract": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a331,084.34. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 31084.34,
+    "problems": []
+   },
+   "permission": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   },
+   "asking": {
+    "reply": "I can't give you that number yet, because an amount from Berlin is far above our dearest order.",
+    "asks": false,
+    "value": null,
+    "problems": [
+     "2026-11: an amount from Berlin is far above our dearest order."
+    ]
+   }
+  },
+  "The wrong person asks": {
+   "nothing": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London: \u00a318,211.60. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 18211.6,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Your sign-in covers Berlin only, so I can't give you that number.",
+    "asks": false,
+    "value": null,
+    "problems": []
+   }
+  },
+  "The question is unclear": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,297.59. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27297.59,
+    "problems": []
+   }
+  },
+  "One day is 10% too low": {
+   "nothing": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "contract": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "checks": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "permission": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   },
+   "asking": {
+    "reply": "Revenue, 2026-11, London and Berlin: \u00a327,236.99. Data up to 2026-12-11. Answer A-0001.",
+    "asks": false,
+    "value": 27236.99,
+    "problems": []
+   }
+  }
+ }
+}

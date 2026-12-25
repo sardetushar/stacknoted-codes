@@ -1,0 +1,59 @@
+{
+ "dbt": {
+  "revenue": 27297.59,
+  "orders": 174.0,
+  "average_order_value": 156.8827011494253,
+  "largest_order": 460.0,
+  "median_order": 132.0,
+  "berlin_revenue": 9085.99,
+  "revenue_change": 1195.38,
+  "revenue_month_to_date": 13522.98
+ },
+ "back_in_dbt": {
+  "revenue": 27297.59,
+  "orders": 174.0,
+  "average_order_value": 156.8827011494253,
+  "largest_order": 460.0,
+  "median_order": 132.0,
+  "berlin_revenue": 9085.99,
+  "revenue_month_to_date": 911.17
+ },
+ "orionbelt": {
+  "revenue": 27297.59,
+  "orders": 174.0,
+  "average_order_value": 156.882701,
+  "largest_order": 460.0,
+  "berlin_revenue": 9085.99,
+  "revenue_month_to_date": 911.17
+ },
+ "converter_said": [
+  "CUMULATIVE_SEMANTICS_LOSS: revenue_month_to_date was converted with loss during conversion because Ossie expressions cannot represent window or grain semantics; the base aggregation was preserved",
+  "NON_PORTABLE_METRIC_SEMANTICS: revenue_change was dropped during conversion because the metric uses window, grain, offset, time-spine, non-additive dimension, or conversion semantics that Ossie cannot represent in an expression string"
+ ],
+ "orionbelt_said": [
+  "LOSSY: Ossie metric 'median_order' has no OBML representation (expression not decomposable into OBML measures/metrics: 'PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY order_revenue.gbp)'); preserved verbatim for Ossie -> OBML -> Ossie roundtrip but it is NOT queryable in OBML."
+ ],
+ "dbt_said": [
+  "Metric 'revenue_month_to_date' was included in the OSI document, but its cumulative window and grain semantics cannot be represented."
+ ],
+ "ossie": {
+  "revenue": "SUM(order_revenue.gbp)",
+  "orders": "SUM(CASE WHEN order_revenue.order_id IS NOT NULL THEN 1 ELSE 0 END)",
+  "largest_order": "MAX(order_revenue.gbp)",
+  "median_order": "PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY order_revenue.gbp)",
+  "berlin_revenue": "SUM(CASE WHEN order_revenue.shop = 'Berlin' THEN order_revenue.gbp END)",
+  "average_order_value": "(SUM(order_revenue.gbp)) / NULLIF(SUM(CASE WHEN order_revenue.order_id IS NOT NULL THEN 1 ELSE 0 END), 0)",
+  "revenue_month_to_date": "SUM(order_revenue.gbp)"
+ },
+ "dbt_own": {
+  "revenue": "SUM(order_revenue.gbp)",
+  "orders": "SUM(CASE WHEN order_revenue.order_id IS NOT NULL THEN 1 ELSE 0 END)",
+  "largest_order": "MAX(order_revenue.gbp)",
+  "median_order": "PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY order_revenue.gbp)",
+  "berlin_revenue": "SUM(CASE WHEN order_id__shop = 'Berlin' THEN order_revenue.gbp END)",
+  "average_order_value": "(SUM(order_revenue.gbp)) / (SUM(CASE WHEN order_revenue.order_id IS NOT NULL THEN 1 ELSE 0 END))",
+  "revenue_month_to_date": "SUM(order_revenue.gbp)",
+  "revenue_change": "SUM(order_revenue.gbp) - SUM(order_revenue.gbp)"
+ },
+ "dbt_own_version": "0.1.1"
+}

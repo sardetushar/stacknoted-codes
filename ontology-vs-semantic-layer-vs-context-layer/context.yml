@@ -1,0 +1,13 @@
+# What an agent should know and respect at the moment it answers.
+terms:
+  revenue:
+    also_called: [sales, turnover, takings]
+    look_in: semantic layer
+    use: revenue
+    owner: finance
+  furniture:
+    also_called: [furnishings]
+    look_in: ontology
+    use: Furniture
+fresh_enough: every shop must be loaded past the end of the month, London time
+never_show: [customer_email]

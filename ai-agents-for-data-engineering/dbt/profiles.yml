@@ -1,0 +1,8 @@
+shop:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('SHOP_DB') }}"
+      settings:
+        enable_external_access: false  # The SQL can't open other files, such as the real warehouse.

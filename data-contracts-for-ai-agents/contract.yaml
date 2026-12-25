@@ -1,0 +1,64 @@
+apiVersion: v3.2.0
+kind: DataContract
+id: shop-sales
+name: Shop sales
+version: 1.0.0
+status: active
+servers:
+  - server: nightly
+    type: local
+    path: sales.csv
+    format: csv
+context:
+  instructions: >
+    Use this for sales figures by day, month or shop. Revenue is the sum of amount.
+    Count only rows where status is paid and is_test is false.
+    Months are calendar months in UK time. placed_at is in UTC.
+  constraints:
+    - constraint: Do not use this for customer questions. It has no customer details.
+schema:
+  - name: sales
+    logicalType: object
+    physicalType: table
+    description: One row per order, sent every night by the checkout team
+    properties:
+      - name: order_id
+        logicalType: integer
+        required: true
+        unique: true
+      - name: shop
+        logicalType: string
+        required: true
+        enum: [{ value: London }, { value: Berlin }]
+      - name: placed_at
+        logicalType: timestamp
+        required: true
+        description: When the order was placed, in UTC
+      - name: status
+        logicalType: string
+        required: true
+        enum: [{ value: paid }, { value: cancelled }]
+      - name: amount
+        logicalType: number
+        required: true
+        synonyms: [{ synonym: revenue }, { synonym: sales }]
+        description: Pounds the shop kept. Tax is not included and refunds are already taken off
+        logicalTypeOptions: { minimum: 0, maximum: 2000 }
+      - name: is_test
+        logicalType: boolean
+        required: true
+        description: True when staff were trying the checkout
+    quality:
+      - type: sql
+        description: Both shops sent orders in the last seven days
+        query: >
+          SELECT count(DISTINCT shop) FROM sales
+          WHERE placed_at >= (SELECT max(placed_at) FROM sales) - INTERVAL 7 DAY
+        mustBe: 2
+      - type: sql
+        description: October still adds up to the agreed total
+        query: >
+          SELECT round(sum(amount), 2) FROM sales
+          WHERE status = 'paid' AND NOT is_test
+          AND placed_at >= TIMESTAMP '2026-09-30 23:00:00' AND placed_at < TIMESTAMP '2026-11-01 00:00:00'
+        mustBe: 26102.21

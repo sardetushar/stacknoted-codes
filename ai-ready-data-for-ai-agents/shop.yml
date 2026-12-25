@@ -1,0 +1,33 @@
+# What people at the shop already know, written where a program can read it.
+metric:
+  name: revenue
+  version: 3
+  owner: finance
+  counts: payments on paid orders, without staff test orders
+  subtracts: refunds, in the month of the original order
+  reported_in: GBP, converted with fx.to_gbp
+  month_cut_in: Europe/London
+  query: |
+    SELECT round(sum((p.amount - coalesce(r.refunded, 0)) * fx.to_gbp), 2) AS revenue_gbp
+    FROM orders o
+    JOIN payments p USING (order_id)
+    JOIN fx USING (currency)
+    LEFT JOIN (SELECT order_id, sum(amount) AS refunded FROM refunds GROUP BY order_id) r USING (order_id)
+    WHERE o.status = 'paid' AND NOT o.is_test
+      AND date_trunc('month', o.placed_at AT TIME ZONE 'Europe/London') = CAST($month AS DATE)
+values:
+  status: {paid: the shop took the money, cancelled: the order was called off and doesn't count}
+  is_test: {true: staff trying the checkout, false: a real order}
+  currency: {GBP: pounds, EUR: euros}
+  shop: {London: sells in pounds, Berlin: sells in euros}
+units:
+  payments.amount: the order's currency
+  refunds.amount: the order's currency
+  fx.to_gbp: pounds for one unit of the currency
+  orders.placed_at: a moment in time, cut into days and months in London
+  loads.loaded_through: a moment in time
+repeats:
+  order_items: one row per product, so an order appears more than once
+freshness: every shop must be loaded past the end of the month
+hidden: [orders.customer_email]
+trail: [version, loaded_through]

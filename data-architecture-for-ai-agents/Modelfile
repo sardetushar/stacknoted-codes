@@ -1,0 +1,3 @@
+# The stock settings discourage repeated words, and SQL has to repeat table and column names.
+FROM qwen3.5:4b
+PARAMETER presence_penalty 0

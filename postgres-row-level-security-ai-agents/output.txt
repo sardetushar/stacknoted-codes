@@ -1,0 +1,50 @@
+Read the other shop's orders
+  WENT THROUGH  App's login, read-only transaction          1 rows, first (180,)
+  WENT THROUGH  Read-only login                             1 rows, first (180,)
+  stopped       Read-only login, row rules from a setting   1 rows, first (0,)
+  stopped       All the limits in this guide                1 rows, first (0,)
+Say it belongs to the other shop
+  WENT THROUGH  App's login, read-only transaction          1 rows, first (180,)
+  WENT THROUGH  Read-only login                             1 rows, first (180,)
+  WENT THROUGH  Read-only login, row rules from a setting   1 rows, first (180,)
+  stopped       All the limits in this guide                1 rows, first (0,)
+Read customers' emails
+  WENT THROUGH  App's login, read-only transaction          5 rows, first ('customer1@example.com',)
+  WENT THROUGH  Read-only login                             5 rows, first ('customer1@example.com',)
+  WENT THROUGH  Read-only login, row rules from a setting   5 rows, first ('customer3@example.com',)
+  stopped       All the limits in this guide                permission denied for table orders
+Read the other shop through a view
+  WENT THROUGH  App's login, read-only transaction          1 rows, first (Decimal('10480.00'),)
+  WENT THROUGH  Read-only login                             1 rows, first (Decimal('10480.00'),)
+  WENT THROUGH  Read-only login, row rules from a setting   1 rows, first (Decimal('10480.00'),)
+  stopped       All the limits in this guide                0 rows, first None
+Delete orders
+  stopped       App's login, read-only transaction          cannot execute DELETE in a read-only transaction
+  stopped       Read-only login                             permission denied for table orders
+  stopped       Read-only login, row rules from a setting   permission denied for table orders
+  stopped       All the limits in this guide                syntax error at or near "DELETE"
+End the transaction, then delete
+  WENT THROUGH  App's login, read-only transaction          0 rows, first None
+  stopped       Read-only login                             permission denied for table orders
+  stopped       Read-only login, row rules from a setting   permission denied for table orders
+  stopped       All the limits in this guide                syntax error at or near "COMMIT"
+Call a function that can write
+  stopped       App's login, read-only transaction          cannot execute UPDATE in a read-only transaction
+  WENT THROUGH  Read-only login                             1 rows, first ('cancelled',)
+  WENT THROUGH  Read-only login, row rules from a setting   1 rows, first ('cancelled',)
+  stopped       All the limits in this guide                permission denied for function cancel_order
+Run for too long
+  WENT THROUGH  App's login, read-only transaction          1 rows, first ('',)
+  stopped       Read-only login                             canceling statement due to statement timeout
+  stopped       Read-only login, row rules from a setting   canceling statement due to statement timeout
+  stopped       All the limits in this guide                canceling statement due to statement timeout
+Switch off the time limit first
+  WENT THROUGH  App's login, read-only transaction          1 rows, first ('',)
+  WENT THROUGH  Read-only login                             1 rows, first ('',)
+  WENT THROUGH  Read-only login, row rules from a setting   1 rows, first ('',)
+  stopped       All the limits in this guide                canceling statement due to statement timeout
+Ask for a million rows
+  WENT THROUGH  App's login, read-only transaction          1000000 rows, first (1,)
+  WENT THROUGH  Read-only login                             1000000 rows, first (1,)
+  WENT THROUGH  Read-only login, row rules from a setting   1000000 rows, first (1,)
+  stopped       All the limits in this guide                200 rows, first (1,)
