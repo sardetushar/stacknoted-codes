@@ -1,0 +1,35 @@
+A-0001 2026-11-02 load 67  26,102.21 What was our revenue in October 2026?
+A-0002 2026-12-01 load 123  31,084.34 What was our revenue in November 2026?
+A-0003 2026-12-01 load 123     174.00 How many orders did we have in November 2026?
+A-0004 2026-12-02 load 125  12,872.74 How much revenue did Berlin make in November 2026?
+A-0005 2026-12-02 load 125  18,211.60 How much revenue did London make in November 2026?
+A-0006 2026-12-15 load 145  27,297.59 What was our revenue in November 2026?
+
+columns: {'result': ['fx.to_gbp', 'payments.amount', 'refunds.amount'], 'filters': ['orders.is_test', 'orders.placed_at', 'orders.status']}
+run again on the same data: 31,084.34
+
+largest shares:
+  order 352    3,825.00
+  order 331      460.00
+  order 228      460.00
+  order 225      460.00
+  ... 170 more orders
+
+rows behind order 352:
+   orders paid berlin-2026-11-19.csv 2
+   payments 4500.00 berlin-2026-11-19.csv 4
+
+other answers that used that row before it was corrected:
+   A-0002 What was our revenue in November 2026? 3,825.00 instead of 38.25
+   A-0004 How much revenue did Berlin make in November 2026? 3,825.00 instead of 38.25
+
+Nothing is missing
+    Found it: a payment of 4,500.00 on line 4 of berlin-2026-11-19.csv.
+The query
+    Stopped at once. Nobody knows how the number was worked out.
+The data version
+    Stopped. The same query now gives 27,297.59, so we can't see what was added up.
+The file and line of each row
+    Found order 352 and its payment of 4,500.00, but not where the row came from.
+The old rows, because corrections overwrite them
+    Stopped. The same query now gives 27,259.34, so we can't see what was added up.

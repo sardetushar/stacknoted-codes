@@ -1,0 +1,25 @@
+models:
+  - name: order_revenue
+    semantic_model:
+      enabled: true
+    agg_time_dimension: placed_on
+    columns:
+      - name: order_id
+        entity: {type: primary, name: order_id}
+      - name: placed_on
+        granularity: day
+        dimension: {type: time}
+      - name: shop
+        dimension: {type: categorical}
+    metrics:
+      - name: revenue
+        label: Revenue, GBP
+        description: Payments on paid orders, minus refunds, without staff tests
+        type: simple
+        agg: sum
+        expr: gbp
+
+  - name: time_spine
+    time_spine: {standard_granularity_column: date_day}
+    columns:
+      - {name: date_day, granularity: day}

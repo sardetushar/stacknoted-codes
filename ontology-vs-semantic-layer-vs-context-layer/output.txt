@@ -1,0 +1,55 @@
+$ python ask.py
+What was our revenue in November?
+  ontology        1429.00 (every payment added up)
+  semantic layer  269.0
+  context         no number. 'sales' means revenue, in the semantic layer, owned by finance
+
+Which orders included furniture?
+  ontology        orders [2, 5, 6]
+  semantic layer  ERROR: The given input does not match any of the available group-by-items for SimpleMetric('revenue').
+  context         no orders. 'furniture' is in the ontology
+
+Who placed order 2?
+  ontology        ben@example.com
+  semantic layer  ERROR: The given input does not match any of the available group-by-items for SimpleMetric('revenue').
+  context         refused: customer_email is never shown
+
+Berlin's file is late. What was our revenue in November?
+  ontology        1229.00 (no warning)
+  semantic layer  150.0 (no warning)
+  context         Berlin is loaded through 2026-11-14
+
+$ python together.py
+{"month": "2026-11"}
+->
+{
+  "answer": "269.00 GBP",
+  "month": "2026-11",
+  "orders_with_this_product": null,
+  "metric": "revenue",
+  "owner": "finance"
+}
+
+{"month": "2026-11", "product_group": "furnishings"}
+->
+{
+  "answer": "119.00 GBP",
+  "month": "2026-11",
+  "orders_with_this_product": [
+    2,
+    5,
+    6
+  ],
+  "metric": "revenue",
+  "owner": "finance"
+}
+
+{"month": "2026-11", "product_group": "gifts"}
+->
+{
+  "answer": null,
+  "why": [
+    "nobody has defined 'gifts'"
+  ]
+}
+

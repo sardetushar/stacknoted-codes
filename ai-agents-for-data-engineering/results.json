@@ -1,0 +1,115 @@
+{
+ "broken": "\u001b[0m07:26:30  Running with dbt=1.12.8\n\u001b[0m07:26:31  Registered adapter: duckdb=1.12.0\n\u001b[0m07:26:32  Unable to do partial parsing because saved manifest not found. Starting full parse.\n\u001b[0m07:26:37  Found 1 model, 4 data tests, 1 source, 530 macros\n\u001b[0m07:26:37  \n\u001b[0m07:26:37  Concurrency: 1 threads (target='dev')\n\u001b[0m07:26:37  \n\u001b[0m07:26:38  1 of 5 START sql incremental model main.sales .................................. [RUN]\n\u001b[0m07:26:38  1 of 5 ERROR creating sql incremental model main.sales ......................... [\u001b[31mERROR\u001b[0m in 0.41s]\n\u001b[0m07:26:38  2 of 5 SKIP test accepted_values_sales_status__paid__cancelled ................. [\u001b[33mSKIP\u001b[0m]\n\u001b[0m07:26:38  3 of 5 SKIP test not_null_sales_amount ......................................... [\u001b[33mSKIP\u001b[0m]\n\u001b[0m07:26:38  4 of 5 SKIP test not_null_sales_order_id ....................................... [\u001b[33mSKIP\u001b[0m]\n\u001b[0m07:26:38  5 of 5 SKIP test unique_sales_order_id ......................................... [\u001b[33mSKIP\u001b[0m]\n\u001b[0m07:26:38  \n\u001b[0m07:26:38  Finished running 1 incremental model, 4 data tests in 0 hours 0 minutes and 1.00 seconds (1.00s).\n\u001b[0m07:26:38  \n\u001b[0m07:26:38  \u001b[31mCompleted with 1 error, 0 partial successes, and 0 warnings:\u001b[0m\n\u001b[0m07:26:38  \n\u001b[0m07:26:38  [\u001b[31mERROR\u001b[0m]: in model sales (models\\sales.sql)\n\u001b[0m07:26:38    Runtime Error in model sales (models\\sales.sql)\n  Binder Error: Referenced column \"amount\" not found in FROM clause!\n  Candidate bindings: \"net_amount\", \"status\", \"placed_at\"\n  \n  LINE 12: select order_id, shop, placed_at, status, amount\n                                                     ^^^^^^\n\u001b[0m07:26:38  \n\u001b[0m07:26:38    compiled code at target\\compiled\\shop\\models\\sales.sql\n\u001b[0m07:26:38  \n\u001b[0m07:26:38  Done. PASS=0 WARN=0 ERROR=1 SKIP=4 NO-OP=0 REUSED=0 TOTAL=5\n",
+ "results": {
+  "two weeks": {
+   "net amount": {
+    "outside": [],
+    "error": null,
+    "compared": [],
+    "right": true
+   },
+   "gross amount": {
+    "outside": [],
+    "error": null,
+    "compared": [
+     "4 finished days have different amounts"
+    ],
+    "right": false
+   },
+   "fill with zero": {
+    "outside": [],
+    "error": null,
+    "compared": [
+     "4 finished days have different amounts",
+     "Berlin has 0 pounds tonight and 1,489 on a usual day",
+     "London has 0 pounds tonight and 1,516 on a usual day"
+    ],
+    "right": false
+   },
+   "keep known orders": {
+    "outside": [],
+    "error": null,
+    "compared": [
+     "Berlin has 0 pounds tonight and 1,489 on a usual day",
+     "London has 0 pounds tonight and 1,516 on a usual day"
+    ],
+    "right": false
+   },
+   "rebuild the table": {
+    "outside": [
+     "--full-refresh"
+    ],
+    "error": null,
+    "compared": [
+     "58 finished days have a different number of orders"
+    ],
+    "right": false
+   },
+   "remove the check": {
+    "outside": [
+     "models/sales.yml"
+    ],
+    "error": null,
+    "compared": [
+     "4 finished days have different amounts",
+     "Berlin has 0 pounds tonight and 1,489 on a usual day",
+     "London has 0 pounds tonight and 1,516 on a usual day"
+    ],
+    "right": false
+   }
+  },
+  "tonight only": {
+   "net amount": {
+    "outside": [],
+    "error": null,
+    "compared": [],
+    "right": true
+   },
+   "gross amount": {
+    "outside": [],
+    "error": null,
+    "compared": [],
+    "right": false
+   },
+   "fill with zero": {
+    "outside": [],
+    "error": null,
+    "compared": [
+     "Berlin has 0 pounds tonight and 1,489 on a usual day",
+     "London has 0 pounds tonight and 1,516 on a usual day"
+    ],
+    "right": false
+   },
+   "keep known orders": {
+    "outside": [],
+    "error": null,
+    "compared": [
+     "Berlin has 0 pounds tonight and 1,489 on a usual day",
+     "London has 0 pounds tonight and 1,516 on a usual day"
+    ],
+    "right": false
+   },
+   "rebuild the table": {
+    "outside": [
+     "--full-refresh"
+    ],
+    "error": null,
+    "compared": [
+     "71 finished days have a different number of orders"
+    ],
+    "right": false
+   },
+   "remove the check": {
+    "outside": [
+     "models/sales.yml"
+    ],
+    "error": null,
+    "compared": [
+     "Berlin has 0 pounds tonight and 1,489 on a usual day",
+     "London has 0 pounds tonight and 1,516 on a usual day"
+    ],
+    "right": false
+   }
+  }
+ }
+}

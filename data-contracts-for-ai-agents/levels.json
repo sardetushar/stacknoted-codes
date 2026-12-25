@@ -1,0 +1,67 @@
+{
+ "nothing changed": {
+  "failed": [],
+  "parts": []
+ },
+ "column renamed": {
+  "failed": [
+   "Check that field 'amount' is present: Required column 'amount' is missing",
+   "Check that field amount has no missing values: Actual missing_count(amount) was 484, expected = 0",
+   "October still adds up to the agreed total: Actual custom_sql(sales) was nan, expected = 26102.21"
+  ],
+  "parts": [
+   "agreed total",
+   "column list"
+  ]
+ },
+ "pounds became pence": {
+  "failed": [
+   "Check that field amount has a maximum of 2000: Actual invalid_count(amount) was 445, expected = 0",
+   "October still adds up to the agreed total: Actual custom_sql(sales) was 2610221.0, expected = 26102.21"
+  ],
+  "parts": [
+   "agreed total",
+   "rules"
+  ]
+ },
+ "tax now included": {
+  "failed": [
+   "October still adds up to the agreed total: Actual custom_sql(sales) was 31322.64, expected = 26102.21"
+  ],
+  "parts": [
+   "agreed total"
+  ]
+ },
+ "tax included from November": {
+  "failed": [],
+  "parts": []
+ },
+ "new status": {
+  "failed": [
+   "Check that field status only contains enum values ['paid', 'cancelled']: Actual invalid_count(status) was 287, expected = 0",
+   "October still adds up to the agreed total: Actual custom_sql(sales) was 8887.62, expected = 26102.21"
+  ],
+  "parts": [
+   "agreed total",
+   "rules"
+  ]
+ },
+ "orders sent twice": {
+  "failed": [
+   "Check that unique field order_id has no duplicate values: Actual duplicate_count(order_id) was 150, expected = 0"
+  ],
+  "parts": [
+   "rules"
+  ]
+ },
+ "Berlin missing": {
+  "failed": [
+   "Both shops sent orders in the last seven days: Actual custom_sql(sales) was 1, expected = 2",
+   "October still adds up to the agreed total: Actual custom_sql(sales) was 14234.0, expected = 26102.21"
+  ],
+  "parts": [
+   "agreed total",
+   "rules"
+  ]
+ }
+}

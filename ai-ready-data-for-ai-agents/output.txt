@@ -1,0 +1,75 @@
+$ python november.py
+   269.00  agreed definition
+   320.00  refunds forgotten
+   349.00  cancelled order counted
+ 1,268.00  staff test order counted
+   290.00  pounds and euros added together
+   469.00  joined to order_items
+   219.00  month taken from a Berlin connection
+   150.00  agreed definition, Berlin file late
+
+Same query, different connection setting:
+   269.00  UTC
+   219.00  Europe/Berlin
+   371.00  America/New_York
+
+$ python ready.py --nothing-written
+Definition: nobody wrote down counts, subtracts, reported_in, month_cut_in, query
+Values: orders.shop has Berlin, London and no explanation
+Access: orders.customer_email looks personal and the agent is shown it
+Units: orders.placed_at has no time zone rule
+Values: orders.status has cancelled, paid and no explanation
+Values: orders.currency has EUR, GBP and no explanation
+Values: orders.is_test has False, True and no explanation
+Joins: order_items lists the same order up to 3 times
+Units: payments.amount has no unit
+Units: refunds.amount has no unit
+Values: fx.currency has EUR, GBP and no explanation
+Units: fx.to_gbp has no unit
+Values: loads.shop has Berlin, London and no explanation
+Units: loads.loaded_through has no time zone rule
+Freshness: no rule for how recent each load must be
+Trail: nothing says what to save with each answer
+
+$ python ready.py
+ready: nothing left to guess for this question
+
+$ python ready.py --late
+Freshness: Berlin is loaded through 2026-11-14, which doesn't cover 2026-11
+
+$ python tools.py
+CREATE TABLE orders(order_id INTEGER PRIMARY KEY, shop VARCHAR, customer_email VARCHAR, placed_at TIMESTAMP WITH TIME ZONE, status VARCHAR, currency VARCHAR, is_test BOOLEAN);
+/*
+3 rows from orders table:
+order_id	shop	customer_email	placed_at	status	currency	is_test
+1	London	ana@example.com	2026-11-03 10:00:00+00:00	paid	GBP	False
+2	Berlin	ben@example.com	2026-11-15 12:00:00+00:00	paid	EUR	False
+3	London	cara@example.com	2026-11-20 09:00:00+00:00	cancelled	GBP	False
+*/
+
+orders
+  order_id INTEGER
+  shop VARCHAR  -- London = sells in pounds; Berlin = sells in euros
+  placed_at TIMESTAMP WITH TIME ZONE  -- a moment in time, cut into days and months in London
+  status VARCHAR  -- paid = the shop took the money; cancelled = the order was called off and doesn't count
+  currency VARCHAR  -- GBP = pounds; EUR = euros
+  is_test BOOLEAN  -- True = staff trying the checkout; False = a real order
+order_items: one row per product, so an order appears more than once
+  order_id INTEGER
+  sku VARCHAR
+
+{
+  "answer": "269.00 GBP",
+  "month": "2026-11, Europe/London",
+  "counts": "payments on paid orders, without staff test orders",
+  "subtracts": "refunds, in the month of the original order",
+  "definition": "revenue v3",
+  "loaded_through": "2026-12-01 02:00 UTC"
+}
+{
+  "answer": null,
+  "month": "2026-11",
+  "why": [
+    "Freshness: Berlin is loaded through 2026-11-14, which doesn't cover 2026-11"
+  ]
+}
