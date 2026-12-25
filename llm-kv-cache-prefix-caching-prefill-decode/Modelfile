@@ -1,0 +1,3 @@
+# The stock settings discourage repeated words. The timings don't depend on this line.
+FROM qwen3.5:4b
+PARAMETER presence_penalty 0

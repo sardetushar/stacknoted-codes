@@ -1,0 +1,51 @@
+{"rules": 30, "batch": 512, "round": 1, "request": "first time", "first_token": 22.18, "prompt": 776, "cached": 0, "prefill": 22.13, "tokens_per_second": 9.3}
+{"rules": 30, "batch": 512, "round": 1, "request": "same request again", "first_token": 0.25, "prompt": 776, "cached": 772, "prefill": 0.22, "tokens_per_second": 9.6}
+{"rules": 30, "batch": 512, "round": 1, "request": "new question", "first_token": 12.63, "prompt": 776, "cached": 264, "prefill": 12.6, "tokens_per_second": 9.8}
+{"rules": 30, "batch": 512, "round": 1, "request": "date on top", "first_token": 19.92, "prompt": 784, "cached": 0, "prefill": 19.87, "tokens_per_second": 9.6}
+{"rules": 30, "batch": 512, "round": 1, "request": "date at the end", "first_token": 13.41, "prompt": 783, "cached": 264, "prefill": 13.34, "tokens_per_second": 9.9}
+{"rules": 30, "batch": 512, "round": 1, "request": "other manual", "first_token": 20.37, "prompt": 777, "cached": 0, "prefill": 20.3, "tokens_per_second": 9.4}
+{"rules": 30, "batch": 512, "round": 1, "request": "back to the first manual", "first_token": 14.37, "prompt": 772, "cached": 271, "prefill": 14.27, "tokens_per_second": 9.5}
+{"rules": 80, "batch": 512, "round": 1, "request": "first time", "first_token": 52.08, "prompt": 2026, "cached": 0, "prefill": 52.02, "tokens_per_second": 8.3}
+{"rules": 80, "batch": 512, "round": 1, "request": "same request again", "first_token": 0.39, "prompt": 2026, "cached": 2022, "prefill": 0.36, "tokens_per_second": 7.3}
+{"rules": 80, "batch": 512, "round": 1, "request": "new question", "first_token": 13.56, "prompt": 2026, "cached": 1514, "prefill": 13.53, "tokens_per_second": 9.2}
+{"rules": 80, "batch": 512, "round": 1, "request": "date on top", "first_token": 57.88, "prompt": 2034, "cached": 0, "prefill": 57.77, "tokens_per_second": 7.6}
+{"rules": 80, "batch": 512, "round": 1, "request": "date at the end", "first_token": 14.74, "prompt": 2033, "cached": 1514, "prefill": 14.6, "tokens_per_second": 9.3}
+{"rules": 80, "batch": 512, "round": 1, "request": "other manual", "first_token": 52.0, "prompt": 2027, "cached": 0, "prefill": 51.92, "tokens_per_second": 7.3}
+{"rules": 80, "batch": 512, "round": 1, "request": "back to the first manual", "first_token": 14.4, "prompt": 2022, "cached": 1521, "prefill": 14.25, "tokens_per_second": 7.8}
+{"rules": 30, "batch": 512, "round": 2, "request": "first time", "first_token": 21.77, "prompt": 776, "cached": 0, "prefill": 21.7, "tokens_per_second": 9.1}
+{"rules": 30, "batch": 512, "round": 2, "request": "same request again", "first_token": 0.21, "prompt": 776, "cached": 772, "prefill": 0.19, "tokens_per_second": 9.6}
+{"rules": 30, "batch": 512, "round": 2, "request": "new question", "first_token": 12.37, "prompt": 776, "cached": 264, "prefill": 12.34, "tokens_per_second": 8.8}
+{"rules": 30, "batch": 512, "round": 2, "request": "date on top", "first_token": 22.36, "prompt": 784, "cached": 0, "prefill": 22.3, "tokens_per_second": 9.5}
+{"rules": 30, "batch": 512, "round": 2, "request": "date at the end", "first_token": 13.81, "prompt": 783, "cached": 264, "prefill": 13.72, "tokens_per_second": 8.6}
+{"rules": 30, "batch": 512, "round": 2, "request": "other manual", "first_token": 19.6, "prompt": 777, "cached": 0, "prefill": 19.53, "tokens_per_second": 9.5}
+{"rules": 30, "batch": 512, "round": 2, "request": "back to the first manual", "first_token": 13.66, "prompt": 772, "cached": 271, "prefill": 13.58, "tokens_per_second": 7.4}
+{"rules": 80, "batch": 512, "round": 2, "request": "first time", "first_token": 49.94, "prompt": 2026, "cached": 0, "prefill": 49.87, "tokens_per_second": 9.5}
+{"rules": 80, "batch": 512, "round": 2, "request": "same request again", "first_token": 0.22, "prompt": 2026, "cached": 2022, "prefill": 0.18, "tokens_per_second": 8.8}
+{"rules": 80, "batch": 512, "round": 2, "request": "new question", "first_token": 11.84, "prompt": 2026, "cached": 1514, "prefill": 11.81, "tokens_per_second": 9.6}
+{"rules": 80, "batch": 512, "round": 2, "request": "date on top", "first_token": 45.47, "prompt": 2034, "cached": 0, "prefill": 45.4, "tokens_per_second": 9.6}
+{"rules": 80, "batch": 512, "round": 2, "request": "date at the end", "first_token": 12.6, "prompt": 2033, "cached": 1514, "prefill": 12.48, "tokens_per_second": 9.2}
+{"rules": 80, "batch": 512, "round": 2, "request": "other manual", "first_token": 44.76, "prompt": 2027, "cached": 0, "prefill": 44.69, "tokens_per_second": 8.9}
+{"rules": 80, "batch": 512, "round": 2, "request": "back to the first manual", "first_token": 12.06, "prompt": 2022, "cached": 1521, "prefill": 11.92, "tokens_per_second": 9.2}
+{"rules": 30, "batch": 512, "round": 3, "request": "first time", "first_token": 17.01, "prompt": 776, "cached": 0, "prefill": 16.94, "tokens_per_second": 10.3}
+{"rules": 30, "batch": 512, "round": 3, "request": "same request again", "first_token": 0.26, "prompt": 776, "cached": 772, "prefill": 0.23, "tokens_per_second": 9.7}
+{"rules": 30, "batch": 512, "round": 3, "request": "new question", "first_token": 11.3, "prompt": 776, "cached": 264, "prefill": 11.27, "tokens_per_second": 10.2}
+{"rules": 30, "batch": 512, "round": 3, "request": "date on top", "first_token": 17.03, "prompt": 784, "cached": 0, "prefill": 16.98, "tokens_per_second": 10.0}
+{"rules": 30, "batch": 512, "round": 3, "request": "date at the end", "first_token": 11.6, "prompt": 783, "cached": 264, "prefill": 11.52, "tokens_per_second": 8.8}
+{"rules": 30, "batch": 512, "round": 3, "request": "other manual", "first_token": 21.52, "prompt": 777, "cached": 0, "prefill": 21.45, "tokens_per_second": 6.7}
+{"rules": 30, "batch": 512, "round": 3, "request": "back to the first manual", "first_token": 14.39, "prompt": 772, "cached": 271, "prefill": 14.31, "tokens_per_second": 9.6}
+{"rules": 80, "batch": 512, "round": 3, "request": "first time", "first_token": 53.63, "prompt": 2026, "cached": 0, "prefill": 53.58, "tokens_per_second": 8.8}
+{"rules": 80, "batch": 512, "round": 3, "request": "same request again", "first_token": 0.28, "prompt": 2026, "cached": 2022, "prefill": 0.24, "tokens_per_second": 8.6}
+{"rules": 80, "batch": 512, "round": 3, "request": "new question", "first_token": 14.67, "prompt": 2026, "cached": 1514, "prefill": 14.64, "tokens_per_second": 6.7}
+{"rules": 80, "batch": 512, "round": 3, "request": "date on top", "first_token": 58.26, "prompt": 2034, "cached": 0, "prefill": 58.17, "tokens_per_second": 8.5}
+{"rules": 80, "batch": 512, "round": 3, "request": "date at the end", "first_token": 14.35, "prompt": 2033, "cached": 1514, "prefill": 14.2, "tokens_per_second": 8.7}
+{"rules": 80, "batch": 512, "round": 3, "request": "other manual", "first_token": 54.99, "prompt": 2027, "cached": 0, "prefill": 54.9, "tokens_per_second": 8.3}
+{"rules": 80, "batch": 512, "round": 3, "request": "back to the first manual", "first_token": 13.6, "prompt": 2022, "cached": 1521, "prefill": 13.47, "tokens_per_second": 7.5}
+{"rules": 80, "batch": 128, "round": 1, "request": "first time", "first_token": 52.0, "prompt": 2026, "cached": 0, "prefill": 51.96, "tokens_per_second": 9.2}
+{"rules": 80, "batch": 128, "round": 1, "request": "same request again", "first_token": 0.22, "prompt": 2026, "cached": 2022, "prefill": 0.2, "tokens_per_second": 8.9}
+{"rules": 80, "batch": 128, "round": 1, "request": "new question", "first_token": 3.62, "prompt": 2026, "cached": 1898, "prefill": 3.59, "tokens_per_second": 9.2}
+{"rules": 80, "batch": 128, "round": 2, "request": "first time", "first_token": 55.02, "prompt": 2026, "cached": 0, "prefill": 54.95, "tokens_per_second": 9.0}
+{"rules": 80, "batch": 128, "round": 2, "request": "same request again", "first_token": 0.24, "prompt": 2026, "cached": 2022, "prefill": 0.22, "tokens_per_second": 8.9}
+{"rules": 80, "batch": 128, "round": 2, "request": "new question", "first_token": 3.77, "prompt": 2026, "cached": 1898, "prefill": 3.75, "tokens_per_second": 8.9}
+{"rules": 80, "batch": 128, "round": 3, "request": "first time", "first_token": 57.18, "prompt": 2026, "cached": 0, "prefill": 57.1, "tokens_per_second": 7.1}
+{"rules": 80, "batch": 128, "round": 3, "request": "same request again", "first_token": 0.37, "prompt": 2026, "cached": 2022, "prefill": 0.34, "tokens_per_second": 8.2}
+{"rules": 80, "batch": 128, "round": 3, "request": "new question", "first_token": 4.47, "prompt": 2026, "cached": 1898, "prefill": 4.44, "tokens_per_second": 7.3}

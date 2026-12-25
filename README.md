@@ -31,3 +31,5 @@ Runnable examples from StackNoted. Each folder contains its own setup instructio
 - [Test whether your agent evals notice a missing control](ai-agent-evaluation-harness/) - Switch off one control at a time and see which cases fail.
 - [Cut an agent's token use without losing the cases that matter](reduce-ai-agent-token-cost-evals/) - Use held-out cases to catch a saving that removes a safety note.
 - [A complete multi-agent harness, broken in six places](production-ai-agent-architecture/) - Run one order through a small LangGraph system and break each part in turn.
+- [KV cache and prefix caching, with real timings](llm-kv-cache-prefix-caching-prefill-decode/) - Time a local model on cold, repeated and changed prompts and see how many tokens the server reused. Python standard library only.
+- [Five ways to ask a model for JSON](structured-outputs-constrained-decoding-tool-calls/) - Count unreadable replies, wrong quotes and needless refusals in 270 saved replies, or collect your own with a local model.

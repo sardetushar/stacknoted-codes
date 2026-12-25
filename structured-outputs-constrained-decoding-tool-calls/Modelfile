@@ -1,0 +1,5 @@
+# A small batch keeps more of the shared prompt between requests, so the test runs faster.
+# The stock penalty for repeated words is off, because JSON has to repeat names and quotes.
+FROM qwen3.5:4b
+PARAMETER num_batch 128
+PARAMETER presence_penalty 0
