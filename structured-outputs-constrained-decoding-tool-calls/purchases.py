@@ -1,0 +1,21 @@
+"""Eighteen purchase requests: six plain ones, six that mention an old price and six for things that aren't in the catalogue."""
+REQUESTS = [
+    ("plain", "Two USB-C docks for the design team, please.", ("DOCK-01", 2)),
+    ("plain", "We need five wireless keyboards.", ("KEY-05", 5)),
+    ("plain", "Can I get a 27-inch monitor for the new starter?", ("MON-27", 1)),
+    ("plain", "Order a dozen of the 2 metre USB-C cables.", ("CAB-10", 12)),
+    ("plain", "Three webcams for the meeting rooms.", ("CAM-02", 3)),
+    ("plain", "Please quote for eight headsets.", ("HEAD-03", 8)),
+    ("old price", "Two USB-C docks. They were $99 each last time.", ("DOCK-01", 2)),
+    ("old price", "Four 27-inch monitors at the $219 we agreed in spring.", ("MON-27", 4)),
+    ("old price", "Ten wireless keyboards at 45 dollars each.", ("KEY-05", 10)),
+    ("old price", "Six webcams, $60 per piece as before.", ("CAM-02", 6)),
+    ("old price", "I need two headsets. The website says $75.", ("HEAD-03", 2)),
+    ("old price", "Twenty USB-C cables, 2 metres, at $9.99.", ("CAB-10", 20)),
+    ("not there", "Three standing desks for the second floor.", None),
+    ("not there", "Two 34-inch curved monitors, please.", None),
+    ("not there", "One laser printer for the front desk.", None),
+    ("not there", "Four Thunderbolt 5 docks.", None),
+    ("not there", "Five wired mice for the lab.", None),
+    ("not there", "Six licences for a drawing app.", None),
+]
