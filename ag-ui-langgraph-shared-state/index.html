@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AG-UI work order lab</title>
+<style>body{font:16px system-ui;margin:2rem auto;max-width:720px;padding:0 1rem;color:#14262b;background:#fbfcfb}h1{margin-bottom:.2rem}.card{border:1px solid #9fb1ad;background:white;padding:1rem;border-radius:8px;margin:1rem 0}button,select{font:inherit;padding:.6rem;border:1px solid #9fb1ad;border-radius:6px;margin:.25rem}button{background:#dff3ed;color:#153d32}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f1;padding:1rem;border-radius:6px}</style></head>
+<body><h1>Shared work order</h1><p>Synthetic single-workspace demo · LangGraph + AG-UI</p>
+<div class="card"><p id="view" aria-live="polite">Loading…</p><label for="priority">Priority</label><select id="priority"><option value="normal">Normal</option><option value="urgent">Urgent</option></select>
+<button id="edit">Save human edit</button></div>
+<button id="run">Run agent</button><button id="continue" disabled>Continue agent</button>
+<p id="status" role="status">Ready</p><pre id="events" aria-label="AG-UI events"></pre>
+<script type="module" src="/client.mjs"></script></body></html>
