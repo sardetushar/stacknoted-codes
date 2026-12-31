@@ -1,0 +1,51 @@
+Solve eight small independent Python 3.14 repair tasks. Return ONLY one JSON object mapping each task ID to the full corrected Python function as a string. No markdown, explanations, imports, filesystem, network, subprocess, environment, or tool calls. Use the specified function name and signature. All functions must be deterministic, pure and avoid mutating inputs. The same prompt is sent to each coding assistant.
+[
+  {
+    "id": "dedupe",
+    "signature": "dedupe(values)",
+    "spec": "Given a list of integers, return the first occurrence of each value, preserving input order. Do not mutate the input.",
+    "buggy": "def dedupe(values):\n    return sorted(set(values))"
+  },
+  {
+    "id": "intervals",
+    "signature": "merge_intervals(intervals)",
+    "spec": "Input is a list of [start,end] integer closed intervals with start <= end, any order. Merge overlapping or touching endpoints, but not a gap of 1. Return sorted list of lists without mutating input.",
+    "buggy": "def merge_intervals(intervals):\n    result=[]\n    for start,end in intervals:\n        if result and start < result[-1][1]:\n            result[-1][1]=end\n        else:\n            result.append([start,end])\n    return result"
+  },
+  {
+    "id": "allocate",
+    "signature": "allocate(total, weights)",
+    "spec": "Allocate a nonnegative integer number of cents proportionally to a nonempty list of positive integer weights. Floor each exact quota then distribute leftover cents by largest fractional remainder, ties earlier index. Return integer list summing to total.",
+    "buggy": "def allocate(total, weights):\n    return [round(total*w/sum(weights)) for w in weights]"
+  },
+  {
+    "id": "latest",
+    "signature": "latest(rows)",
+    "spec": "Rows contain [key, version, value] where key and value are strings, version integer. Return dictionary key to value of greatest version; ties choose later input row.",
+    "buggy": "def latest(rows):\n    return {key:value for key,version,value in rows}"
+  },
+  {
+    "id": "retry",
+    "signature": "retry_delay(header, attempt)",
+    "spec": "Header is a string or None. If stripped header is nonempty ASCII digits only, return that integer capped at 60. Otherwise return min(60, 2**attempt) for nonnegative integer attempt. No network I/O.",
+    "buggy": "def retry_delay(header, attempt):\n    return int(header) if header else 2**attempt"
+  },
+  {
+    "id": "partition",
+    "signature": "partition(expected, received)",
+    "spec": "Expected is a list of distinct string IDs. Received is a dict ID-> nonnegative row count. Return dictionary with keys missing, empty and nonempty, each a list of expected IDs in original order. Ignore extra received IDs.",
+    "buggy": "def partition(expected, received):\n    return {\"missing\":[x for x in expected if not received.get(x)],\"empty\":[],\"nonempty\":list(received)}"
+  },
+  {
+    "id": "budget",
+    "signature": "budget(attempts, limit)",
+    "spec": "Attempts are list of [task_id, cost, succeeded] where task_id string, cost nonnegative int, succeeded bool. Process in order. Before each attempt, stop if its cost would exceed limit; otherwise charge it. Count unique successful task IDs. Return dict spent and completed (number). A zero cost is permitted at exact limit.",
+    "buggy": "def budget(attempts, limit):\n    spent=0\n    completed=0\n    for task,cost,success in attempts:\n        spent+=cost\n        if spent>limit: break\n        if success: completed+=1\n    return {\"spent\":spent,\"completed\":completed}"
+  },
+  {
+    "id": "join",
+    "signature": "join_totals(payments, tags)",
+    "spec": "Payments rows [payment_id, amount] with distinct IDs and integer amounts. Tags rows [payment_id, tag], potentially duplicates. Return sum of all payment amounts whose payment_id has at least one tag equal to \"approved\". Ignore tags for unknown IDs.",
+    "buggy": "def join_totals(payments, tags):\n    return sum(amount for pid,amount in payments for tid,tag in tags if tid==pid and tag==\"approved\")"
+  }
+]

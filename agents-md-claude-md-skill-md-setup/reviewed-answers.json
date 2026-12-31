@@ -1,0 +1,32 @@
+{
+  "buggy_baseline": {
+    "dedupe": "def dedupe(values):\n    return sorted(set(values))",
+    "intervals": "def merge_intervals(intervals):\n    result=[]\n    for start,end in intervals:\n        if result and start < result[-1][1]:\n            result[-1][1]=end\n        else:\n            result.append([start,end])\n    return result",
+    "allocate": "def allocate(total, weights):\n    return [round(total*w/sum(weights)) for w in weights]",
+    "latest": "def latest(rows):\n    return {key:value for key,version,value in rows}",
+    "retry": "def retry_delay(header, attempt):\n    return int(header) if header else 2**attempt",
+    "partition": "def partition(expected, received):\n    return {\"missing\":[x for x in expected if not received.get(x)],\"empty\":[],\"nonempty\":list(received)}",
+    "budget": "def budget(attempts, limit):\n    spent=0\n    completed=0\n    for task,cost,success in attempts:\n        spent+=cost\n        if spent>limit: break\n        if success: completed+=1\n    return {\"spent\":spent,\"completed\":completed}",
+    "join": "def join_totals(payments, tags):\n    return sum(amount for pid,amount in payments for tid,tag in tags if tid==pid and tag==\"approved\")"
+  },
+  "codex": {
+    "dedupe": "def dedupe(values):\n    return list(dict.fromkeys(values))",
+    "intervals": "def merge_intervals(intervals):\n    result = []\n    for start, end in sorted(intervals):\n        if result and start <= result[-1][1]:\n            result[-1][1] = max(result[-1][1], end)\n        else:\n            result.append([start, end])\n    return result",
+    "allocate": "def allocate(total, weights):\n    denominator = sum(weights)\n    quotas = [divmod(total * weight, denominator) for weight in weights]\n    result = [quotient for quotient, remainder in quotas]\n    leftover = total - sum(result)\n    order = sorted(range(len(weights)), key=lambda i: (-quotas[i][1], i))\n    for i in order[:leftover]:\n        result[i] += 1\n    return result",
+    "latest": "def latest(rows):\n    best = {}\n    for key, version, value in rows:\n        if key not in best or version >= best[key][0]:\n            best[key] = (version, value)\n    return {key: value for key, (version, value) in best.items()}",
+    "retry": "def retry_delay(header, attempt):\n    text = header.strip() if header is not None else ''\n    if text.isascii() and text.isdigit():\n        digits = text.lstrip('0')\n        if len(digits) > 2:\n            return 60\n        return min(60, int(digits or '0'))\n    return 60 if attempt >= 6 else 2 ** attempt",
+    "partition": "def partition(expected, received):\n    result = {'missing': [], 'empty': [], 'nonempty': []}\n    for item in expected:\n        if item not in received:\n            result['missing'].append(item)\n        elif received[item] == 0:\n            result['empty'].append(item)\n        else:\n            result['nonempty'].append(item)\n    return result",
+    "budget": "def budget(attempts, limit):\n    spent = 0\n    completed = set()\n    for task_id, cost, succeeded in attempts:\n        if spent + cost > limit:\n            break\n        spent += cost\n        if succeeded:\n            completed.add(task_id)\n    return {'spent': spent, 'completed': len(completed)}",
+    "join": "def join_totals(payments, tags):\n    approved = {payment_id for payment_id, tag in tags if tag == 'approved'}\n    return sum(amount for payment_id, amount in payments if payment_id in approved)"
+  },
+  "claude_code": {
+    "dedupe": "def dedupe(values):\n    seen = set()\n    result = []\n    for value in values:\n        if value not in seen:\n            seen.add(value)\n            result.append(value)\n    return result",
+    "intervals": "def merge_intervals(intervals):\n    result = []\n    for start, end in sorted((s, e) for s, e in intervals):\n        if result and start <= result[-1][1]:\n            if end > result[-1][1]:\n                result[-1][1] = end\n        else:\n            result.append([start, end])\n    return result",
+    "allocate": "def allocate(total, weights):\n    weight_sum = sum(weights)\n    quotas = []\n    remainders = []\n    for w in weights:\n        q, r = divmod(total * w, weight_sum)\n        quotas.append(q)\n        remainders.append(r)\n    leftover = total - sum(quotas)\n    order = sorted(range(len(weights)), key=lambda i: (-remainders[i], i))\n    for i in order[:leftover]:\n        quotas[i] += 1\n    return quotas",
+    "latest": "def latest(rows):\n    best = {}\n    for key, version, value in rows:\n        if key not in best or version >= best[key][0]:\n            best[key] = (version, value)\n    return {key: pair[1] for key, pair in best.items()}",
+    "retry": "def retry_delay(header, attempt):\n    if header is not None:\n        s = header.strip()\n        if s and s.isascii() and s.isdigit():\n            return min(int(s), 60)\n    if attempt >= 6:\n        return 60\n    return min(60, 2 ** attempt)",
+    "partition": "def partition(expected, received):\n    result = {\"missing\": [], \"empty\": [], \"nonempty\": []}\n    for x in expected:\n        if x not in received:\n            result[\"missing\"].append(x)\n        elif received[x] == 0:\n            result[\"empty\"].append(x)\n        else:\n            result[\"nonempty\"].append(x)\n    return result",
+    "budget": "def budget(attempts, limit):\n    spent = 0\n    completed = set()\n    for task, cost, success in attempts:\n        if spent + cost > limit:\n            break\n        spent += cost\n        if success:\n            completed.add(task)\n    return {\"spent\": spent, \"completed\": len(completed)}",
+    "join": "def join_totals(payments, tags):\n    approved = {tid for tid, tag in tags if tag == \"approved\"}\n    return sum(amount for pid, amount in payments if pid in approved)"
+  }
+}

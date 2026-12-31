@@ -1,0 +1,24 @@
+{
+  "date_ist": "2026-12-30",
+  "python": "3.14.7",
+  "mode": "one prompt-only run per CLI, same synthetic tasks, parallel wall-clock measurement",
+  "codex": {
+    "cli": "0.180.0-alpha.5.1",
+    "reported_model": null,
+    "wall_seconds": 19.506,
+    "input_tokens_reported": 10760,
+    "output_tokens_reported": 619
+  },
+  "claude_code": {
+    "cli": "2.1.283",
+    "reported_model": "claude-opus-5-5",
+    "wall_seconds": 13.777,
+    "uncached_input_tokens_reported": 2,
+    "cache_creation_input_tokens_reported": 3573,
+    "cache_read_input_tokens_reported": 535,
+    "output_tokens_reported": 1331
+  },
+  "limits": [
+    "No cost measured; token accounting and CLI prompts differ; no general ranking; single run; no filesystem or repository edit task."
+  ]
+}

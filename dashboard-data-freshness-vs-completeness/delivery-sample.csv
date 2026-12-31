@@ -1,0 +1,13 @@
+scenario,unit,receipts,declared_rows,loaded_rows
+complete,A,1,100,100
+complete,B,1,100,100
+missing,A,1,100,100
+missing,B,0,0,0
+empty,A,1,100,100
+empty,B,1,0,0
+late,A,1,100,100
+late,B,0,0,0
+duplicate,A,1,100,100
+duplicate,B,2,100,100
+mismatch,A,1,100,100
+mismatch,B,1,100,99

@@ -1,0 +1,378 @@
+{
+  "buggy_baseline": {
+    "tasks_passed": 0,
+    "tasks": 8,
+    "cases_passed": 13,
+    "cases": 34,
+    "details": [
+      {
+        "id": "dedupe",
+        "passed": 2,
+        "cases": 4,
+        "failures": [
+          {
+            "case": 1,
+            "expected": [
+              3,
+              1,
+              2
+            ],
+            "actual": "[1, 2, 3]",
+            "mutated": false
+          },
+          {
+            "case": 3,
+            "expected": [
+              0,
+              -1,
+              4
+            ],
+            "actual": "[-1, 0, 4]",
+            "mutated": false
+          }
+        ]
+      },
+      {
+        "id": "intervals",
+        "passed": 1,
+        "cases": 4,
+        "failures": [
+          {
+            "case": 1,
+            "expected": [
+              [
+                1,
+                7
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "actual": "[[8, 4], [5, 7]]",
+            "mutated": false
+          },
+          {
+            "case": 3,
+            "expected": [
+              [
+                1,
+                12
+              ]
+            ],
+            "actual": "[[1, 3], [8, 12]]",
+            "mutated": false
+          },
+          {
+            "case": 4,
+            "expected": [
+              [
+                1,
+                3
+              ]
+            ],
+            "actual": "[[3, 2], [2, 3]]",
+            "mutated": false
+          }
+        ]
+      },
+      {
+        "id": "allocate",
+        "passed": 2,
+        "cases": 4,
+        "failures": [
+          {
+            "case": 1,
+            "expected": [
+              2,
+              2,
+              1
+            ],
+            "actual": "[2, 2, 2]",
+            "mutated": false
+          },
+          {
+            "case": 4,
+            "expected": [
+              4503599627370497,
+              4503599627370496
+            ],
+            "actual": "[4503599627370496, 4503599627370496]",
+            "mutated": false
+          }
+        ]
+      },
+      {
+        "id": "latest",
+        "passed": 2,
+        "cases": 4,
+        "failures": [
+          {
+            "case": 1,
+            "expected": {
+              "x": "new",
+              "y": "a"
+            },
+            "actual": "{'x': 'old', 'y': 'a'}",
+            "mutated": false
+          },
+          {
+            "case": 4,
+            "expected": {
+              "a": "n",
+              "b": "b"
+            },
+            "actual": "{'a': 'o', 'b': 'b'}",
+            "mutated": false
+          }
+        ]
+      },
+      {
+        "id": "retry",
+        "passed": 2,
+        "cases": 6,
+        "failures": [
+          {
+            "case": 2,
+            "expected": 8,
+            "actual": "-3",
+            "mutated": false
+          },
+          {
+            "case": 3,
+            "expected": 60,
+            "actual": "107150860718626732094842504906000181056140481170553360744375038837035105112493612249319837881569585812759467291755314682518714528569231404359845775746985748039345677748242309854210746050623711418779541821530464749835819412673987675591655439460770629145711964776865421676604298316526243868372056680693",
+            "mutated": false
+          },
+          {
+            "case": 4,
+            "error": "ValueError"
+          },
+          {
+            "case": 5,
+            "expected": 60,
+            "actual": "70",
+            "mutated": false
+          }
+        ]
+      },
+      {
+        "id": "partition",
+        "passed": 0,
+        "cases": 4,
+        "failures": [
+          {
+            "case": 1,
+            "expected": {
+              "missing": [
+                "c"
+              ],
+              "empty": [
+                "a"
+              ],
+              "nonempty": [
+                "b"
+              ]
+            },
+            "actual": "{'missing': ['c', 'a'], 'empty': [], 'nonempty': ['a', 'b', 'z']}",
+            "mutated": false
+          },
+          {
+            "case": 2,
+            "expected": {
+              "missing": [],
+              "empty": [],
+              "nonempty": []
+            },
+            "actual": "{'missing': [], 'empty': [], 'nonempty': ['z']}",
+            "mutated": false
+          },
+          {
+            "case": 3,
+            "expected": {
+              "missing": [],
+              "empty": [],
+              "nonempty": [
+                "b",
+                "a"
+              ]
+            },
+            "actual": "{'missing': [], 'empty': [], 'nonempty': ['a', 'b']}",
+            "mutated": false
+          },
+          {
+            "case": 4,
+            "expected": {
+              "missing": [],
+              "empty": [
+                "a"
+              ],
+              "nonempty": []
+            },
+            "actual": "{'missing': ['a'], 'empty': [], 'nonempty': ['a']}",
+            "mutated": false
+          }
+        ]
+      },
+      {
+        "id": "budget",
+        "passed": 1,
+        "cases": 4,
+        "failures": [
+          {
+            "case": 1,
+            "expected": {
+              "spent": 5,
+              "completed": 1
+            },
+            "actual": "{'spent': 11, 'completed': 2}",
+            "mutated": false
+          },
+          {
+            "case": 3,
+            "expected": {
+              "spent": 0,
+              "completed": 1
+            },
+            "actual": "{'spent': 1, 'completed': 1}",
+            "mutated": false
+          },
+          {
+            "case": 4,
+            "expected": {
+              "spent": 4,
+              "completed": 1
+            },
+            "actual": "{'spent': 7, 'completed': 1}",
+            "mutated": false
+          }
+        ]
+      },
+      {
+        "id": "join",
+        "passed": 3,
+        "cases": 4,
+        "failures": [
+          {
+            "case": 1,
+            "expected": 10,
+            "actual": "20",
+            "mutated": false
+          }
+        ]
+      }
+    ]
+  },
+  "codex": {
+    "tasks_passed": 8,
+    "tasks": 8,
+    "cases_passed": 34,
+    "cases": 34,
+    "details": [
+      {
+        "id": "dedupe",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "intervals",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "allocate",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "latest",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "retry",
+        "passed": 6,
+        "cases": 6,
+        "failures": []
+      },
+      {
+        "id": "partition",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "budget",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "join",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      }
+    ]
+  },
+  "claude_code": {
+    "tasks_passed": 8,
+    "tasks": 8,
+    "cases_passed": 34,
+    "cases": 34,
+    "details": [
+      {
+        "id": "dedupe",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "intervals",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "allocate",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "latest",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "retry",
+        "passed": 6,
+        "cases": 6,
+        "failures": []
+      },
+      {
+        "id": "partition",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "budget",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      },
+      {
+        "id": "join",
+        "passed": 4,
+        "cases": 4,
+        "failures": []
+      }
+    ]
+  }
+}
