@@ -20,17 +20,23 @@ class GateTests(unittest.TestCase):
 
     def test_fixed_boundaries(self):
         for version in ("1.108.33", "1.112.9", "1.112.10", "1.113.7",
-                        "1.114.1", "1.114.2"):
+                        "1.114.1", "1.114.2", "1.115.0", "1.115.1", "1.108.35"):
             with self.subTest(version=version):
                 self.assertEqual(patch_status(version), "meets_batch_floor")
 
     def test_manual_review(self):
-        for version in ("1.115.0", "2.0.0", "1.114.2rc1", "v1.112.1-enterprise.1",
+        for version in ("1.116.0", "2.0.0", "1.114.2rc1", "v1.112.1-enterprise.1",
                         "1.114.2+custom", None, "latest"):
             with self.subTest(version=version):
                 self.assertEqual(patch_status(version), "manual_review")
                 self.manifest["replicas"][0]["installed_version"] = version
                 self.assertIn("manual_review", evaluate(self.manifest)["proxy-a"])
+
+    def test_approved_115_1_with_matching_inventory(self):
+        self.manifest["approved"]["version"] = "1.115.1"
+        for row in self.manifest["replicas"]:
+            row["installed_version"] = "1.115.1"
+        self.assertEqual(evaluate(self.manifest), {})
 
     def test_ready(self):
         self.assertEqual(evaluate(self.manifest), {})

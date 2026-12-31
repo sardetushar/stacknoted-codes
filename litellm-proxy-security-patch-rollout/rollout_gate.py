@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 
-FLOORS = {108: 33, 112: 9, 113: 7, 114: 1}
+FLOORS = {108: 33, 112: 9, 113: 7, 114: 1, 115: 0}
 VERSION = re.compile(r"(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 CHECKS = ("health", "authorization", "routing", "spend_accounting")
@@ -15,7 +15,7 @@ def patch_status(version):
     if not isinstance(version, str) or not VERSION.fullmatch(version):
         return "manual_review"
     major, minor, patch = map(int, version.split("."))
-    if major != 1 or minor > 114:
+    if major != 1 or minor > 115:
         return "manual_review" if major >= 1 else "affected"
     floor = FLOORS.get(minor)
     if floor is None or patch < floor:

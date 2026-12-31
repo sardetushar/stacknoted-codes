@@ -1,0 +1,23 @@
+{
+  "codex": {
+    "id": "retry",
+    "passed": 2,
+    "cases": 2,
+    "failures": []
+  },
+  "claude_code": {
+    "id": "retry",
+    "passed": 0,
+    "cases": 2,
+    "failures": [
+      {
+        "case": 1,
+        "error": "ValueError"
+      },
+      {
+        "case": 2,
+        "error": "ValueError"
+      }
+    ]
+  }
+}
