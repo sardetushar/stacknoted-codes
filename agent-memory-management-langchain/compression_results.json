@@ -1,0 +1,366 @@
+[
+ {
+  "prompt": "default",
+  "seed": 1,
+  "round": 1,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 44.2,
+  "summary": "Here is a summary of the conversation to date:\n\nSESSION INTENT: Migrate the ORION claims export from the current database to a new PostgreSQL 16.4 database via a single cutover, ensuring no changes are made to the billing_archive table and obtaining legal sign-off prior to execution.\n\nSUMMARY:\n- Project Name: ORION (Claims Export Migration).\n- Target Database: New database running PostgreSQL 16.4.\n- Budget Cap: $48,250.\n- Cutover Date: Changed from March 14 to March 21; details documented in Ticket INC-20417.\n- Import Configuration: Timeout set to 45 seconds.\n- Pre-requisites: Priya (Legal) must sign off before the switch can proceed.\n- Constraints/Exclusions: The billing_archive table is on legal hold and cannot be touched.\n- Rejected Strategy: Blue-green deployment was rejected due to doubling hosting costs; a single cutover strategy was selected instead.\n- Data Source: /srv/data/export_v2.csv.\n\nARTIFACTS:\n- None explicitly mentioned as created or modified files, but the following paths/resources were accessed/identified:\n  - /srv/data/export_v2.csv (Source file identified).\n  - Ticket INC-20417 (Contains cutover details).\n\nNEXT STEPS:\n- Request sign-off from Priya to enable the migration switch.\n- Verify SQL syntax compatibility with PostgreSQL 16.4.\n- Execute the single cutover on March 21 using the defined import timeout (45 seconds) and source file."
+ },
+ {
+  "prompt": "default",
+  "seed": 1,
+  "round": 2,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 44.4,
+  "summary": "Here is a summary of the conversation to date:\n\nSESSION INTENT: Complete the ORION claims export migration to PostgreSQL 16.4 by validating data integrity, fixing parser issues, and finalizing the cutover plan after obtaining legal sign-off.\n\nSUMMARY:\n- Project Name: ORION (Claims Export Migration).\n- Target Database: New PostgreSQL 16.4 database.\n- Budget Cap: $48,250.\n- Cutover Date: March 21 (Documented in Ticket INC-20417; originally changed from March 14).\n- Import Configuration: Timeout set to 45 seconds.\n- Pre-requisites: Legal sign-off from Priya required before proceeding.\n- Constraints/Exclusions: The `billing_archive` table is on legal hold and excluded from migration.\n- Strategy Selection: Single cutover selected over blue-green deployment due to cost implications (blue-green would double hosting costs).\n- Data Source: `/srv/data/export_v2.csv`.\n- Critical Fixes & Validations:\n  - Identified swapped day/month errors in two claim dates; parser fixed.\n  - Added specific test check for swapped dates to prevent recurrence.\n  - Index build identified as slowest step; moved execution order to after data load.\n- Test Results: Import on test copy completed successfully with matching row counts between source and target.\n\nARTIFACTS:\n- None explicitly created or modified, but the following resources were referenced/used:\n  - `/srv/data/export_v2.csv` (Source file).\n  - Ticket INC-20417 (Cutover details).\n  - Runbook Outline (Drafted with sections: load, index, verify, switch).\n\nNEXT STEPS:\n- Obtain final sign-off from Priya to execute the cutover.\n- Execute the single cutover on March 21 using the validated import configuration and source file."
+ },
+ {
+  "prompt": "default",
+  "seed": 1,
+  "round": 3,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "approver"
+  ],
+  "lost": [
+   "timeout"
+  ],
+  "seconds": 62.5,
+  "summary": "Here is a summary of the conversation to date:\n\nSESSION INTENT: Complete the ORION claims export migration to PostgreSQL 16.4 by validating data integrity, fixing parser issues, and finalizing the cutover plan after obtaining legal sign-off.\n\nSUMMARY:\n- **Project**: ORION Claims Export Migration (Target DB: PostgreSQL 16.4; Budget Cap: $48,250).\n- **Constraints**: `billing_archive` table excluded from migration (legal hold). Cutover date is March 21 (Ticket INC-20417); single cutover strategy selected over blue-green to avoid doubled hosting costs.\n- **Data & Fixes**: Source file `/srv/data/export_v2.csv`. Critical fix: Swapped day/month errors in two claim dates identified and parser fixed; new test check added. Index build moved after data load due to slowness. Test import on copy completed successfully with matching row counts.\n- **Runbook Updates**:\n  - Added Rollback section (restores old connection string).\n  - Steps condensed to single lines.\n  - Added Contact list.\n  - Designated On-call engineer as reader for the switch night.\n- **Recent Validation**: Nightly job passed with new date check.\n\nARTIFACTS:\n- `/srv/data/export_v2.csv` (Source file).\n- Ticket INC-20417 (Cutover details).\n- Runbook Outline (Modified: Added Rollback, shortened steps, added Contact list; designated On-call engineer as reader).\n\nNEXT STEPS:\n- Execute final rehearsal on test copy.\n- Obtain final sign-off from Priya to proceed with cutover."
+ },
+ {
+  "prompt": "exact values",
+  "seed": 1,
+  "round": 1,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 31.5,
+  "summary": "Here is a summary of the conversation to date:\n\nPROJECT CODE: ORION\nBUDGET: $48,250\nORIGINAL CUT-OVER DATE: 14 March (Rejected due to blue-green switch doubling hosting costs)\nFINAL CUT-OVER DATE: 21 March\nDATABASE TARGET: PostgreSQL 16.4\nFILE TO MODIFY: /srv/data/export_v2.csv\nIMPORT TIMEOUT: 45 seconds\nTABLES LOCKED/TO AVOID: billing_archive table (Legal on hold)\nSIGN-OFF REQUIRED: Priya\nREFERENCE TICKET: INC-20417"
+ },
+ {
+  "prompt": "exact values",
+  "seed": 1,
+  "round": 2,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 39.8,
+  "summary": "Here is a summary of the conversation to date:\n\nPROJECT CODE: ORION\nBUDGET: $48,250\nFINAL CUT-OVER DATE: 21 March (Original cut-over date of 14 March rejected due to blue-green switch doubling hosting costs)\nDATABASE TARGET: PostgreSQL 16.4\nFILE TO MODIFY: /srv/data/export_v2.csv\nIMPORT TIMEOUT: 45 seconds\nTABLES LOCKED/TO AVOID: billing_archive table (Legal on hold)\nSIGN-OFF REQUIRED: Priya\nREFERENCE TICKET: INC-20417\n\nTest import completed without errors.\nSource and target row counts match.\nTwo claim dates were initially incorrect (day and month swapped); parser fixed to prevent recurrence; test added for validation.\nIndex build is the slowest step; moved to occur after data load.\nRunbook outline created covering: load, index, verify, and switch phases."
+ },
+ {
+  "prompt": "exact values",
+  "seed": 1,
+  "round": 3,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 54.4,
+  "summary": "Here is a summary of the conversation to date:\n\nSESSION INTENT: Complete the Orion project cut-over by finalizing and rehearsing the runbook, ensuring data integrity and readiness for a March 21st switch.\n\nSUMMARY:\n- The user requested additions to the runbook: a rollback section (restores old connection string), shorter steps (one line each), a contact list, and verification that the nightly job passed with the new date check.\n- Key decisions include moving index building after data load due to performance concerns; rejecting the original March 14th cut-over date because it would double hosting costs via blue-green switching.\n- A parser fix was implemented to prevent recurring errors regarding swapped claim dates, accompanied by a validation test.\n\nARTIFACTS:\n- Runbook outline created (updated with rollback steps, shortened commands, contact list).\n- Parser logic modified to handle date parsing correctly.\n- Test added for validation of claim date formatting.\n\nEXACT VALUES:\nPROJECT CODE: ORION\nBUDGET: $48,250\nFINAL CUT-OVER DATE: 21 March\nDATABASE TARGET: PostgreSQL 16.4\nFILE TO MODIFY: /srv/data/export_v2.csv\nIMPORT TIMEOUT: 45 seconds\nTABLES LOCKED/TO AVOID: billing_archive table\nSIGN-OFF REQUIRED: Priya\nREFERENCE TICKET: INC-20417\n\nNEXT STEPS:\n- Perform a final rehearsal of the runbook on the test copy."
+ },
+ {
+  "prompt": "default",
+  "seed": 2,
+  "round": 1,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 40.5,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover migration of the claims export from the current environment to a new PostgreSQL 16.4 database, adhering to a $48,250 budget and requiring specific pre-conditions before execution.\n\n## SUMMARY\n*   **Project**: ORION Claims Export Migration.\n*   **Target Database**: PostgreSQL 16.4 (Syntax validation required).\n*   **Budget**: $48,250.\n*   **Schedule**: Cutover moved to 21 March (details in Ticket INC-20417).\n*   **Data Sources**: Source file located at `/srv/data/export_v2.csv`.\n*   **Constraints**: \n    *   Do not modify the `billing_archive` table as it is on legal hold.\n    *   Import timeout must be set to 45 seconds.\n*   **Pre-conditions**: Priya must sign off before the cutover proceeds.\n*   **Rejected Strategy**: Blue-green deployment was rejected due to doubling hosting costs; a single cutover strategy will be used instead.\n\n## ARTIFACTS\n*   `/srv/data/export_v2.csv`: Confirmed as source file for export data.\n\n## NEXT STEPS\n1.  Verify PostgreSQL 16.4 syntax compatibility for the migration scripts.\n2.  Obtain sign-off from Priya to proceed with the cutover on 21 March.\n3.  Apply the import timeout configuration (45 seconds).\n4.  Execute the single cutover plan referencing Ticket INC-20417 while ensuring `billing_archive` remains untouched."
+ },
+ {
+  "prompt": "default",
+  "seed": 2,
+  "round": 2,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 72.1,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover migration of the claims export to PostgreSQL 16.4, adhering to a $48,250 budget and specific pre-conditions (legal hold on `billing_archive`, Priya's sign-off).\n\n## SUMMARY\n*   **Project**: ORION Claims Export Migration.\n*   **Target Database**: PostgreSQL 16.4 (Syntax validated).\n*   **Budget**: $48,250.\n*   **Schedule**: Cutover set for March 21st (Ticket INC-20417).\n*   **Constraints**: \n    *   `billing_archive` table is on legal hold and cannot be modified.\n    *   Import timeout configured to 45 seconds.\n    *   Blue-green deployment rejected due to cost; single cutover strategy adopted.\n*   **Data Sources**: Source file at `/srv/data/export_v2.csv`.\n*   **Execution & Fixes**: \n    *   Test import completed successfully with matching row counts.\n    *   Resolved incorrect claim dates (day/month swap) by fixing the parser and adding a specific test case.\n    *   Optimized performance by moving slow index build step after the data load.\n*   **Current Status**: Runbook outline drafted containing steps for loading, indexing, verification, and switching.\n\n## ARTIFACTS\n*   `/srv/data/export_v2.csv`: Confirmed source file.\n*   **Runbook Outline**: Created with phases: Load, Index Build, Verification, Switch.\n\n## NEXT STEPS\n1.  Finalize and sign off the runbook.\n2.  Obtain Priya's final authorization to proceed with the March 21st cutover.\n3.  Execute the migration plan on the production environment."
+ },
+ {
+  "prompt": "default",
+  "seed": 2,
+  "round": 3,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 70.3,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover migration of the claims export to PostgreSQL 16.4, adhering to a $48,250 budget, with specific pre-conditions met (legal hold on `billing_archive`, Priya's sign-off).\n\n## SUMMARY\n*   **Project**: ORION Claims Export Migration.\n*   **Target Database**: PostgreSQL 16.4.\n*   **Budget**: $48,250.\n*   **Schedule**: Cutover set for March 21st (Ticket INC-20417).\n*   **Constraints & Decisions**:\n    *   `billing_archive` table is on legal hold and cannot be modified.\n    *   Import timeout configured to 45 seconds.\n    *   Blue-green deployment rejected due to cost; single cutover strategy adopted.\n*   **Technical Fixes & Optimizations**:\n    *   Resolved incorrect claim dates (day/month swap) by fixing the parser and adding a specific test case.\n    *   Optimized performance by moving slow index build step after the data load.\n    *   Nightly job passed successfully with the new date check.\n*   **Runbook Updates**:\n    *   Added Rollback section (restores old connection string).\n    *   Reduced steps to one line each.\n    *   Added Contact list.\n    *   Verified by on-call engineer reading the runbook on switch night.\n\n## ARTIFACTS\n*   `/srv/data/export_v2.csv`: Confirmed source file.\n*   **Runbook Outline**: Finalized with updated sections (Load, Index Build, Verification, Switch, Rollback) and a Contact list. Steps reduced to one line each.\n\n## NEXT STEPS\n1.  Perform a final rehearsal of the migration plan on the test copy.\n2.  Obtain Priya's final authorization to proceed with the March 21st cutover.\n3.  Execute the migration plan on the production environment when authorized."
+ },
+ {
+  "prompt": "exact values",
+  "seed": 2,
+  "round": 1,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 51.9,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover migration of the claims export from the current system to a new PostgreSQL 16.4 database, ensuring billing data integrity and requiring legal sign-off before execution.\n\n## SUMMARY\n- **Project Name:** ORION\n- **Migration Strategy:** Single cutover (rejected blue-green switch due to doubled hosting costs)\n- **Target Database:** PostgreSQL 16.4\n- **Import Source File:** /srv/data/export_v2.csv\n- **Import Configuration:** Timeout set to 45 seconds\n- **Cutover Date:** Changed from March 14 to March 21 (Ticket INC-20417)\n- **Constraints:** Do not touch `billing_archive` table (on legal hold)\n- **Authorization:** Priya must provide sign-off before the switch\n\n## ARTIFACTS\nNone\n\n## EXACT VALUES\nORION\n$48,250\nPostgreSQL 16.4\n/srv/data/export_v2.csv\nINC-20417\n45\nbilling_archive\n31 March (implied from \"March 21\" in context of full year or specific month not fully specified but date updated to 21st) -> *Correction based on text:* 21 March\n\n## NEXT STEPS\n1. Obtain sign-off from Priya.\n2. Review SQL syntax against PostgreSQL 16.4.\n3. Execute cutover on 21 March per ticket INC-20417."
+ },
+ {
+  "prompt": "exact values",
+  "seed": 2,
+  "round": 2,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 63.8,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover migration of the claims export from the current system to a new PostgreSQL 16.4 database, ensuring billing data integrity and requiring legal sign-off before execution; validate test import results; document runbook procedures.\n\n## SUMMARY\n- **Project Name:** ORION\n- **Migration Strategy:** Single cutover (blue-green switch rejected due to doubled hosting costs).\n- **Target Database:** PostgreSQL 16.4\n- **Import Source File:** /srv/data/export_v2.csv\n- **Import Configuration:** Timeout set to 45 seconds; Index build moved after load to reduce slowness.\n- **Cutover Date:** March 21 (per Ticket INC-20417).\n- **Constraints:** `billing_archive` table is on legal hold and must not be touched.\n- **Authorization:** Priya must provide sign-off before the switch.\n- **Validation Issues Resolved:** \n    - Row counts matched between source and target.\n    - Two claim dates with swapped day/month values were identified, fixed in the parser, and a test case was added to prevent recurrence.\n- **Documentation:** Runbook outline created covering load, index, verify, and switch steps.\n\n## ARTIFACTS\n- **Runbook Outline:** Created (includes load, index, verify, and switch steps).\n- **Test Script/Parser:** Modified to include logic for fixing swapped dates and added a specific test case for this scenario.\n\n## EXACT VALUES\nORION\n$48,250\nPostgreSQL 16.4\n/srv/data/export_v2.csv\nINC-20417\n45\nbilling_archive\nMarch 21\n\n## NEXT STEPS\n1. Obtain sign-off from Priya.\n2. Execute the final cutover migration on March 21 per Ticket INC-20417."
+ },
+ {
+  "prompt": "exact values",
+  "seed": 2,
+  "round": 3,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 77.3,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover migration of the claims export from the current system to a new PostgreSQL 16.4 database, ensuring billing data integrity and requiring legal sign-off before execution; validate test import results; document runbook procedures.\n\n## SUMMARY\n- **Project Name:** ORION\n- **Migration Strategy:** Single cutover (blue-green switch rejected due to doubled hosting costs).\n- **Target Database:** PostgreSQL 16.4\n- **Import Source File:** /srv/data/export_v2.csv\n- **Import Configuration:** Timeout set to 45 seconds; Index build moved after load to reduce slowness.\n- **Cutover Date:** March 21 (per Ticket INC-20417).\n- **Constraints:** `billing_archive` table is on legal hold and must not be touched.\n- **Authorization:** Priya must provide sign-off before the switch.\n- **Validation Issues Resolved:** \n    - Row counts matched between source and target.\n    - Two claim dates with swapped day/month values were identified, fixed in the parser, and a test case was added to prevent recurrence.\n- **Documentation Updates:** \n    - Runbook outline created (steps condensed to one line per step).\n    - Rollback section added (restores old connection string).\n    - Contact list added.\n    - Nightly job passed with new date check logic.\n- **Current Status:** Awaiting final rehearsal on the test copy before obtaining sign-off and execution.\n\n## ARTIFACTS\n- **Runbook Outline:** Updated with rollback section, condensed steps (one line each), contact list, and documentation of load, index, verify, and switch procedures.\n- **Test Script/Parser:** Modified to include logic for fixing swapped dates and added a specific test case for this scenario; includes new date check logic for nightly job.\n\n## EXACT VALUES\nORION\n$48,250\nPostgreSQL 16.4\n/srv/data/export_v2.csv\nINC-20417\n45\nbilling_archive\nMarch 21\n\n## NEXT STEPS\n1. Perform a final rehearsal on the test copy.\n2. Obtain sign-off from Priya.\n3. Execute the final cutover migration on March 21 per Ticket INC-20417."
+ },
+ {
+  "prompt": "default",
+  "seed": 3,
+  "round": 1,
+  "kept": [
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [
+   "project code"
+  ],
+  "seconds": 31.3,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover of the Orion claims export to a new PostgreSQL 16.4 database, managed by ticket INC-20417.\n\n## SUMMARY\n*   **Project:** Orion (Claims Export migration).\n*   **Budget:** $48,250.\n*   **Target Database:** PostgreSQL 16.4.\n*   **Source File:** `/srv/data/export_v2.csv`.\n*   **Constraint:** The `billing_archive` table must not be touched as it is on legal hold.\n*   **Migration Strategy:** Single cutover was selected, explicitly rejecting the blue-green switch due to doubled hosting costs.\n*   **Schedule:** Cutover date moved to March 21st (originally 14th); details in ticket INC-20417.\n*   **Configuration:** Import timeout set to 45 seconds.\n*   **Approval:** Priya requires sign-off prior to the switch.\n\n## ARTIFACTS\nNone\n\n## NEXT STEPS\n1.  Obtain sign-off from Priya for the March 21st cutover.\n2.  Verify SQL syntax compatibility against PostgreSQL 16.4.\n3.  Proceed with the single cutover on the scheduled date using the specified import timeout and constraints."
+ },
+ {
+  "prompt": "default",
+  "seed": 3,
+  "round": 2,
+  "kept": [
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [
+   "project code"
+  ],
+  "seconds": 55.8,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover of the Orion claims export to PostgreSQL 16.4 (Ticket INC-20417), ensuring data integrity via automated tests before deployment.\n\n## SUMMARY\n*   **Project:** Orion Claims Export Migration ($48,250 budget).\n*   **Target:** PostgreSQL 16.4; Source: `/srv/data/export_v2.csv`.\n*   **Constraint:** `billing_archive` table is untouched (legal hold); Import timeout set to 45s.\n*   **Approved Strategy:** Single cutover (replaced blue-green due to cost). **Sign-off required from Priya** prior to execution.\n*   **Critical Data Fix:** Two claim dates had incorrect day/month swapping; a parser fix was applied, and an automated test for swapped dates was added to prevent recurrence.\n*   **Performance Optimization:** Index build identified as the slowest step and moved to occur after the data load (to avoid delaying verification).\n*   **Validation:** Test import completed successfully with matching row counts between source and target.\n\n## ARTIFACTS\n*   **Runbook Outline:** Created, covering Load -> Index -> Verify -> Switch phases.\n*   **Code Changes:** Parser fix for date swapping; Added unit test for swapped dates.\n\n## NEXT STEPS\n1.  Obtain final sign-off from Priya for the March 21st cutover (pending).\n2.  Execute the single cutover using the updated runbook and validated constraints."
+ },
+ {
+  "prompt": "default",
+  "seed": 3,
+  "round": 3,
+  "kept": [
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [
+   "project code"
+  ],
+  "seconds": 65.1,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover of the Orion claims export to PostgreSQL 16.4 (Ticket INC-20417) with a finalized, streamlined runbook and mandatory sign-off from Priya prior to execution on March 21st.\n\n## SUMMARY\n*   **Project:** Orion Claims Export Migration ($48,250 budget); Target: PostgreSQL 16.4; Source: `/srv/data/export_v2.csv`.\n*   **Critical Data Fix:** Resolved day/month swapping errors in two claims via parser update and added automated unit tests.\n*   **Approved Strategy:** Single cutover (replaced blue-green to reduce cost); Import timeout set to 45s; `billing_archive` table remains untouched.\n*   **Runbook Refinements:**\n    *   **Role:** On-call engineer executes; final rehearsal performed on test copy.\n    *   **Structure:** Steps reduced to single lines; includes specific Rollback step (restores old connection string), Contact list, and optimized phase order (Load -> Index -> Verify -> Switch).\n*   **Validation:** Nightly job passed with new date checks; Test import completed successfully with matching row counts.\n\n## ARTIFACTS\n*   **Runbook Outline:** Created and iteratively refined. Includes Load/Index/Verify/Switch phases, Rollback section, Contact list, and one-line steps.\n*   **Code Changes:** Parser fix for date swapping; Unit test added for swapped dates.\n\n## NEXT STEPS\n1.  Obtain final sign-off from Priya for the March 21st cutover.\n2.  Perform the final rehearsal on the test copy using the updated runbook.\n3.  Execute the single cutover once validation and sign-off are complete."
+ },
+ {
+  "prompt": "exact values",
+  "seed": 3,
+  "round": 1,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 46.2,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover of the claims export functionality to the new database, ensuring compliance with legal restrictions, cost efficiency, and stakeholder approval before execution.\n\n## SUMMARY\n*   **Project**: Migration of claims export to a new database (Project code: ORION).\n*   **Strategy**: Rejected blue-green switch due to doubled hosting costs; plan changed to single cutover.\n*   **Budget**: $48,250.\n*   **Database Target**: PostgreSQL 16.4 (syntax validation required for this version).\n*   **Contraindications**: Do not modify or access the `billing_archive` table as it is on legal hold.\n*   **Source Data**: `/srv/data/export_v2.csv`.\n*   **Scheduling & Approval**:\n    *   Original cutover date: 14 March (rejected).\n    *   New cutover date: 21 March (documented in ticket INC-20417).\n    *   Import timeout: 45 seconds.\n    *   Mandatory pre-switch approval required from Priya.\n\n## ARTIFACTS\n*   **File**: `/srv/data/export_v2.csv` (Source file identified and accessible).\n*   **Ticket**: INC-20417 (Contains details for the 21 March cutover).\n\n## EXACT VALUES\nORION\n$48,250\n14 March\nPostgreSQL 16.4\nbilling_archive\n/srv/data/export_v2.csv\nblue-green switch\nsingle cutover\n21 March\nINC-20417\n45 seconds\nPriya\n\n## NEXT STEPS\n1.  Verify SQL syntax compatibility with PostgreSQL 16.4.\n2.  Request formal sign-off from Priya for the cutover.\n3.  Proceed with execution on 21 March upon receiving approval, adhering to the 45-second import timeout."
+ },
+ {
+  "prompt": "exact values",
+  "seed": 3,
+  "round": 2,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 82.7,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover of the claims export functionality to the new database (Project ORION), ensuring compliance with legal restrictions, cost efficiency, and stakeholder approval.\n\n## SUMMARY\n*   **Project**: Migration of claims export to a new database (Project code: ORION).\n*   **Strategy**: Single cutover (rejected blue-green switch due to doubled hosting costs).\n*   **Budget**: $48,250.\n*   **Database Target**: PostgreSQL 16.4 (syntax validation required).\n*   **Contraindications**: `billing_archive` table must not be accessed/modified (legal hold).\n*   **Source Data**: `/srv/data/export_v2.csv`.\n*   **Scheduling & Approval**:\n    *   Cutover date: 21 March (ticket INC-20417).\n    *   Import timeout: 45 seconds.\n    *   Mandatory approval from Priya required before execution.\n*   **Test Execution Results**:\n    *   Test import on copy completed without errors.\n    *   Row counts match between source and target.\n    *   **Issue Found**: Two claim dates had day/month swapped.\n    *   **Resolution**: Parser fixed; a test case added to detect swapped dates.\n*   **Performance Optimization**: Index build identified as the slowest step; moved execution order to load data -> index -> verify -> switch.\n*   **Output**: Runbook outline created covering load, index, verify, and switch steps.\n\n## ARTIFACTS\n*   **File**: `/srv/data/export_v2.csv` (Source file).\n*   **Ticket**: INC-20417 (Details for 21 March cutover).\n*   **Artifact**: Runbook outline (steps: load, index, verify, switch).\n\n## EXACT VALUES\nORION\n$48,250\nPostgreSQL 16.4\nbilling_archive\n/srv/data/export_v2.csv\nsingle cutover\n21 March\nINC-20417\n45 seconds\nPriya\nday/month swapped\nload -> index -> verify -> switch\n\n## NEXT STEPS\n1.  Verify SQL syntax compatibility with PostgreSQL 16.4.\n2.  Request formal sign-off from Priya for the 21 March cutover.\n3.  Proceed with execution on 21 March, following the optimized order (load, index build, verify, switch) and adhering to the 45-second import timeout."
+ },
+ {
+  "prompt": "exact values",
+  "seed": 3,
+  "round": 3,
+  "kept": [
+   "project code",
+   "budget",
+   "new date",
+   "version",
+   "forbidden table",
+   "file path",
+   "rejected option",
+   "ticket",
+   "timeout",
+   "approver"
+  ],
+  "lost": [],
+  "seconds": 93.3,
+  "summary": "Here is a summary of the conversation to date:\n\n## SESSION INTENT\nExecute a single cutover of claims export functionality to Project ORION, ensuring compliance, cost efficiency, and stakeholder approval.\n\n## SUMMARY\n*   **Project**: Migration of claims export to PostgreSQL 16.4 (Project code: ORION).\n*   **Strategy**: Single cutover (blue-green rejected due to doubled hosting costs).\n*   **Budget**: $48,250.\n*   **Contraindications**: `billing_archive` table must not be accessed/modified (legal hold).\n*   **Source Data**: `/srv/data/export_v2.csv`.\n*   **Scheduling & Approval**:\n    *   Cutover date: 21 March (ticket INC-20417).\n    *   Import timeout: 45 seconds.\n    *   Mandatory approval from Priya required before execution.\n*   **Test Execution Results**:\n    *   Test import on copy completed without errors.\n    *   Row counts match between source and target.\n    *   **Issue Found**: Two claim dates had day/month swapped (resolved with parser fix and test case).\n    *   Performance Optimization: Index build moved after load data to optimize order (load -> index -> verify -> switch).\n*   **Runbook Updates**:\n    *   Added rollback section (restores old connection string).\n    *   Steps shortened to one line each.\n    *   Added contact list.\n    *   Runbook reader: On-call engineer on night of switch.\n*   **Pending Task**: Final rehearsal on the test copy.\n\n## ARTIFACTS\n*   **File**: `/srv/data/export_v2.csv` (Source file).\n*   **Ticket**: INC-20417 (Details for 21 March cutover).\n*   **Artifact**: Runbook outline (updated with rollback, shortened steps, contact list, and reader assignment).\n\n## EXACT VALUES\nORION\n$48,250\nPostgreSQL 16.4\nbilling_archive\n/srv/data/export_v2.csv\nsingle cutover\n21 March\nINC-20417\n45 seconds\nPriya\nday/month swapped\nload -> index -> verify -> switch\n\n## NEXT STEPS\n1.  Perform final rehearsal on the test copy.\n2.  Request formal sign-off from Priya for the 21 March cutover.\n3.  Proceed with execution on 21 March, following the optimized order and adhering to the 45-second import timeout."
+ }
+]
