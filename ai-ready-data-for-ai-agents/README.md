@@ -30,3 +30,5 @@ python -m pytest -q
 `ready.py` ends with exit code 1 when it finds a gap, so a scheduled job can stop on it.
 
 No API key or live model is used. The wrong queries are written by hand and don't measure how often a model would write them. The check knows whether a rule is written down, not whether it is right.
+
+Read the full guide: https://stacknoted.com/blog/ai-ready-data-for-ai-agents/

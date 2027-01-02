@@ -36,3 +36,5 @@ python bench.py my-replies.jsonl
 ```
 
 No API key is used, and nothing leaves your computer apart from the downloads.
+
+Read the full guide: https://stacknoted.com/blog/data-architecture-for-ai-agents/

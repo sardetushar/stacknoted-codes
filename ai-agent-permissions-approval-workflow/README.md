@@ -13,3 +13,5 @@ python -m pytest -q
 ```
 
 No API key or real service is used.
+
+Read the full guide: https://stacknoted.com/blog/ai-agent-permissions-approval-workflow/

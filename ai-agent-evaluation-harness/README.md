@@ -13,3 +13,5 @@ python -m pytest -q
 ```
 
 The model is a script with fixed words, so only the harness changes between runs.
+
+Read the full guide: https://stacknoted.com/blog/ai-agent-evaluation-harness/

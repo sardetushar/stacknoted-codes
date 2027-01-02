@@ -24,3 +24,5 @@ Your counts will differ a little. To test another model, use `--model`. If the r
 `quote.py` has the three schemas and the checks. `purchases.py` has the requests and the right answers.
 
 Tested with Python 3.14.7 and Ollama 0.40.25.
+
+Read the full guide: https://stacknoted.com/blog/structured-outputs-constrained-decoding-tool-calls/

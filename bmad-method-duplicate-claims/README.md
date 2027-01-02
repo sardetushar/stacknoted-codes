@@ -80,3 +80,5 @@ These are suggested prompts. The reference is an independent implementation. The
 - To check the tests, change the reference comparison in a disposable copy to `if saved_policy != policy:`. Run the suite. The changed-amount and concurrent-conflict tests should both fail.
 
 This exercise models one local database under light contention. It assumes a trusted tenant, keys retained across retries, one currency and no deletes. It omits migrations, authentication, lock recovery, event delivery, payouts and claim adjudication. A new key can still describe the same real incident. See [BMad build guidance](https://docs.bmad-method.org/build/build-a-change/) and [SQLite UPSERT](https://www.sqlite.org/lang_upsert.html).
+
+Read the full guide: https://stacknoted.com/blog/bmad-method-duplicate-claims/

@@ -27,3 +27,5 @@ python -m pytest -q      # about half a minute
 ```
 
 No model, API key or server is used.
+
+Read the full guide: https://stacknoted.com/blog/data-lineage-ai-answers/

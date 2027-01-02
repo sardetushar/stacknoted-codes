@@ -28,3 +28,5 @@ sh gvisor_lab.sh /full/path/to/that/folder
 That script starts a privileged container for the temporary Docker. Use it on a test machine, and never give an agent a container like that.
 
 The container checks use `host.docker.internal`, which Docker Desktop provides. On Linux you need to add it yourself. The probe only touches files and servers that `levels.py` creates for it.
+
+Read the full guide: https://stacknoted.com/blog/ai-agent-sandbox-docker-gvisor-microvm/

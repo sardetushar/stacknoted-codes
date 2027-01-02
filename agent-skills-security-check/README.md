@@ -13,3 +13,5 @@ python -m unittest -v
 ```
 
 An empty `inspect` result is not proof that a skill is safe.
+
+Read the full guide: https://stacknoted.com/blog/agent-skills-security-check/

@@ -57,3 +57,5 @@ This example uses whole US dollars, one fixed reporting period and process-local
 ## Further reading
 
 The metric design draws on sections 3.4.1 and 4.1 of [Shute, Zheng and Kudtarkar, CIDR 2026](https://vldb.org/cidrdb/papers/2026/p11-shute.pdf). See also [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts) and [SQLite aggregation](https://www.sqlite.org/lang_aggfunc.html).
+
+Read the full guide: https://stacknoted.com/blog/langgraph-semantic-layer-insurance-claims/

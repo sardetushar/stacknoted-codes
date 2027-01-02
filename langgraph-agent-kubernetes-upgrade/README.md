@@ -22,3 +22,5 @@ You need Docker, kind (tested with 0.33.0), kubectl and Python 3.10 or newer. Us
 The six cases run side by side in about 90 seconds. `python lab.py drained crash-key` runs only those two.
 
 Tested on 23 December 2026 with LangGraph 1.3.6, Python 3.13 and nodes on Kubernetes 1.35.8 and 1.36.4. `postgres.yaml` uses a throwaway password and has no storage. Don't use it outside this test.
+
+Read the full guide: https://stacknoted.com/blog/langgraph-agent-kubernetes-upgrade/

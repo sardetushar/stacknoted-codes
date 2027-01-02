@@ -24,3 +24,5 @@ python -m pytest -q
 ```
 
 The tests take about two minutes, because they run dbt several times. No account or API key is used. Check OrionBelt's licence before you use it in a product of your own.
+
+Read the full guide: https://stacknoted.com/blog/apache-ossie-open-semantic-interchange/

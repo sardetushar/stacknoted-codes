@@ -24,3 +24,5 @@ python -m pytest -q      # about a minute
 ```
 
 To use `limits.sql` with psql on your own copy of the shop, pass the passwords and database name as variables: `psql -v berlin_password=... -v london_password=... -v database=... -f limits.sql`.
+
+Read the full guide: https://stacknoted.com/blog/postgres-row-level-security-ai-agents/

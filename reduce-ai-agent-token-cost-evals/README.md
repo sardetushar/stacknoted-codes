@@ -13,3 +13,5 @@ python -m pytest -q
 ```
 
 Token counts use LangChain's approximate counter. A small function that follows the rules stands in for the model.
+
+Read the full guide: https://stacknoted.com/blog/reduce-ai-agent-token-cost-evals/

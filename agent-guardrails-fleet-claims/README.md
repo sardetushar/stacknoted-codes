@@ -18,3 +18,5 @@ The demo redacts an email, queues one review, replays the original request after
 `initialize` seeds a fresh temporary SQLite file with synthetic data and one approval from a trusted fixture. The approval binds the operation, tenant, actor, claim, request key and expiry. A matching retry may recover the committed receipt after expiry. The same approval cannot approve a different request key. Other writes and deletes are unavailable. A successful queue action leaves one persisted review and returns the same receipt on retry.
 
 The model output and screening verdicts are scripted. Email masking only covers the demonstrated email form. There is no prompt-injection detector, full sensitive-data detector, moderation service, production identity system or network path in this repository. The tests include role and tenant isolation, altered approvals, expiry, duplicate requests and output validation. The concurrency check exercises a single local SQLite file.
+
+Read the full guide: https://stacknoted.com/blog/enterprise-agent-guardrails-fleet-insurance/

@@ -12,3 +12,5 @@ python verify_trials.py
 ```
 
 No live model, microphone or speaker is involved.
+
+Read the full guide: https://stacknoted.com/blog/voice-agent-interruption-latency/

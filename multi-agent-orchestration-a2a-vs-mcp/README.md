@@ -14,3 +14,5 @@ python -m pytest -q
 ```
 
 The workers are plain functions, so no model, A2A server or MCP server is needed.
+
+Read the full guide: https://stacknoted.com/blog/multi-agent-orchestration-a2a-vs-mcp/

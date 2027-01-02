@@ -23,3 +23,5 @@ python -m pytest -q
 ```
 
 No model or API key is needed. The queries were written by a model, so they run in a throwaway in-memory database that can't open files.
+
+Read the full guide: https://stacknoted.com/blog/text-to-sql-evaluation/
