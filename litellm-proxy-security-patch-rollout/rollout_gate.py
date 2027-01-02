@@ -1,10 +1,11 @@
-"""Offline release-evidence gate for the December 18, 2026 public LiteLLM advisories."""
+"""Offline release-evidence gate for the public LiteLLM advisories up to December 28, 2026."""
 import json
 import re
 import sys
 from pathlib import Path
 
-FLOORS = {108: 33, 112: 9, 113: 7, 114: 1, 115: 0}
+# 1.108.33 fixes the December 18 batch but not GHSA-w5h5-479w-p5hx, so that line starts at 34.
+FLOORS = {108: 34, 112: 9, 113: 7, 114: 1, 115: 0, 116: 0}
 VERSION = re.compile(r"(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 CHECKS = ("health", "authorization", "routing", "spend_accounting")
@@ -15,7 +16,7 @@ def patch_status(version):
     if not isinstance(version, str) or not VERSION.fullmatch(version):
         return "manual_review"
     major, minor, patch = map(int, version.split("."))
-    if major != 1 or minor > 115:
+    if major != 1 or minor > 116:
         return "manual_review" if major >= 1 else "affected"
     floor = FLOORS.get(minor)
     if floor is None or patch < floor:
