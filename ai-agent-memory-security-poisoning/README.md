@@ -12,3 +12,5 @@ python sessions.py
 python agent.py
 python -m pytest -q
 ```
+
+Read the full guide: https://stacknoted.com/blog/ai-agent-memory-security-poisoning/

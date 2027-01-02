@@ -14,3 +14,5 @@ await document.modelContext.executeTool(tool, {id: 'O-1042'});
 Use the provided browser test separately with a fresh isolated Chrome profile, never a personal signed-in profile. In a regular deployment enforce real authenticated session permissions, origin/CSRF controls and validation server-side. This demo does not implement real authentication or an external model client.
 
 Run `node browser-test.mjs` with the demo server stopped and an installed Chrome executable. Set `CHROME_BIN` if Chrome is not at the default path. The script starts its own loopback server and opens separate fresh browser profiles with WebMCP enabled and disabled.
+
+Read the full guide: https://stacknoted.com/blog/webmcp-agent-native-web/

@@ -41,3 +41,5 @@ python report.py my-results.jsonl
 On a laptop processor without a usable graphics card, the full run took us well over an hour. `bench.py` continues where it stopped, and `--runs 1` gives a quick look. Your numbers will differ a little from ours. No API key or dbt account is used, and nothing leaves your computer apart from the downloads.
 
 The generated SQL runs against a throwaway in-memory database, and only a single SELECT is accepted. Don't point `routes.py` at a database you care about.
+
+Read the full guide: https://stacknoted.com/blog/semantic-layer-vs-text-to-sql/

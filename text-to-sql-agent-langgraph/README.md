@@ -36,3 +36,5 @@ python score.py my-replies.jsonl
 ```
 
 Your numbers will differ a little from ours. No API key is used, and nothing leaves your computer apart from the downloads.
+
+Read the full guide: https://stacknoted.com/blog/text-to-sql-agent-langgraph/

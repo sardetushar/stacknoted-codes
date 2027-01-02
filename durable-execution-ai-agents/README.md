@@ -13,3 +13,5 @@ python -m pytest -q
 ```
 
 Each run takes about 15 seconds because it starts 24 worker processes. No real payment service is used.
+
+Read the full guide: https://stacknoted.com/blog/durable-execution-ai-agents/

@@ -13,3 +13,5 @@ python -m pytest -q
 ```
 
 The agents are plain functions so the result is the same each time. Nothing is sent over a network.
+
+Read the full guide: https://stacknoted.com/blog/production-ai-agent-architecture/

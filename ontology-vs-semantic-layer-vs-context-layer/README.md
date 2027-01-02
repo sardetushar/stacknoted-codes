@@ -27,3 +27,5 @@ python -m pytest -q
 ```
 
 Each command builds the dbt project in a temporary folder first, so expect about a minute. No API key, live model or dbt account is used.
+
+Read the full guide: https://stacknoted.com/blog/ontology-vs-semantic-layer-vs-context-layer/

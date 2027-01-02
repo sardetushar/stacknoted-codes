@@ -36,3 +36,5 @@ python ask_model.py my-proposals.jsonl
 ```
 
 This runs SQL written by a model. It runs on a copy, and DuckDB can't open other files, but dbt itself runs as you. Use a container if you change the prompt or the model.
+
+Read the full guide: https://stacknoted.com/blog/ai-agents-for-data-engineering/

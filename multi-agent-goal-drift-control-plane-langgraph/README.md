@@ -26,3 +26,5 @@ No API keys, real model calls, shell execution, network calls or external servic
 The scripts exercise normal completion, harmless waiting, no progress, an unsupported action, an unauthorized scope change, peer-scope violation, external stop, idempotent receipt replay and a newly approved run. The 23 regression tests also cover failed proof evidence, false completion, actor boundaries, forged or cross-run leases, stale ticks, manifest and artifact mismatch, duplicate supervision, unsupervised-round restart and independent round limits.
 
 The example assumes a trusted mock service and artifact. Actual deployment requires authenticated workload identities, an independently enforced capability and network boundary, real artifact-specific test attestations, an external issue/revoke service, durable orchestration, cancellation and reconciliation of in-flight effects, and separately governed changes to run scope.
+
+Read the full guide: https://stacknoted.com/blog/multi-agent-goal-drift-control-plane-langgraph/

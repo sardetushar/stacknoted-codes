@@ -14,3 +14,5 @@ python -m pytest -q
 ```
 
 The model is scripted. No API key or real service is used.
+
+Read the full guide: https://stacknoted.com/blog/build-ai-agent-harness-from-scratch/

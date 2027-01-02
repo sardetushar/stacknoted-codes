@@ -13,3 +13,5 @@ python -m pytest -q
 ```
 
 `login_server.py` approves everyone. Use a real identity provider outside this test.
+
+Read the full guide: https://stacknoted.com/blog/mcp-oauth-authorization-flow/

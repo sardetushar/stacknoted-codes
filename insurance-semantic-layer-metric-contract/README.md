@@ -2,7 +2,7 @@
 
 Two subsidiaries can submit $70,000 and $30,000 and get the group total exactly right. The ledgers say $60,000 and $40,000. This example checks each result against an independent control before reporting the total.
 
-Read [Part 2, the technical walkthrough](https://stacknoted.com/blog/insurance-semantic-layer-metric-contract/) or start with [Part 1, the enterprise design](https://stacknoted.com/blog/enterprise-semantic-layer-insurance/).
+Read [Part 2, the technical walkthrough](https://stacknoted.com/blog/insurance-semantic-layer-metric-contract/).
 
 ## Run locally
 

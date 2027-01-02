@@ -28,3 +28,5 @@ You need Docker with about 4 GB of free memory, kind (tested with 0.33.0), kubec
 Model file SHA-256: 9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031. Qwen3 is published under Apache 2.0.
 
 Tested on 23 December 2026 with llama.cpp in the container image pinned in `cpu-lab.yaml`, KEDA 2.21.2 and nodes on Kubernetes 1.35.8 and 1.36.4.
+
+Read the full guide: https://stacknoted.com/blog/run-llm-kubernetes-gpu-scaling-cost/

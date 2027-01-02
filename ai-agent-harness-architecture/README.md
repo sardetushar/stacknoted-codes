@@ -15,3 +15,5 @@ python -m pytest -q
 ```
 
 No API key, live model or real deployment service is used. The scripted mistakes are deliberate and do not measure how often a live model makes them.
+
+Read the full guide: https://stacknoted.com/blog/ai-agent-harness-architecture/

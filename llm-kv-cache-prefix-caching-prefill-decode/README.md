@@ -15,3 +15,5 @@ Close other programs first. Your seconds will differ, and a graphics card is muc
 Tests: `python -m pip install pytest==9.2.0`, then `python -m pytest -q`. They need no model.
 
 Tested with Python 3.14.7 and Ollama 0.40.25.
+
+Read the full guide: https://stacknoted.com/blog/llm-kv-cache-prefix-caching-prefill-decode/

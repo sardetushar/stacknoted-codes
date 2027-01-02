@@ -14,3 +14,5 @@ python -m pytest -q
 ```
 
 The token service is for learning. Use your identity provider in production. No real account or service is contacted.
+
+Read the full guide: https://stacknoted.com/blog/ai-agent-authentication-authorization/

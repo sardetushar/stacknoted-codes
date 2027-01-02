@@ -28,3 +28,5 @@ python -m unittest -v
 To repeat the real-model test, install Ollama, run `ollama pull qwen3.5:4b`, then `python compression_loss.py --seeds 3`. Each summary took about a minute on a laptop processor. Your output can differ. Our saved results are in `compression_results.json`.
 
 Limits: the demo uses temporary SQLite files and a synthetic clock. The tenant and user are trusted inputs here. In production, take them from authentication and check access to each conversation. The window example uses plain messages without tool calls. The search example uses hand-made vectors, so it tests the filters and not an embedding model. `compression_loss.py` looks for each value by pattern, so it shows that a value is present in the summary, not that the sentence around it is right.
+
+Read the full guide: https://stacknoted.com/blog/agent-memory-management-langchain/

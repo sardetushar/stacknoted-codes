@@ -12,3 +12,5 @@ python agent.py
 python phrase_filter.py
 python -m pytest -q
 ```
+
+Read the full guide: https://stacknoted.com/blog/indirect-prompt-injection-ai-agents/
